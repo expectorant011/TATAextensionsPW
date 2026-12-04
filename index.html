@@ -12,6 +12,7 @@
     --text:#4a3f3f; --text-dim:#6a3840;
     --field-bg:#fff5f5; --scroll-thumb:#dedede; --scroll-track:#ffffff;
     --danger:#c04040;
+    --dot:#9a8a8a; --check:#fe7c96;
     --border-r: inset -1px -1px var(--frame), inset 1px 1px var(--highlight);
     --border-ri: inset -2px -2px var(--shadow), inset 2px 2px var(--face);
     --border-s: inset -1px -1px var(--highlight), inset 1px 1px var(--frame);
@@ -19,27 +20,120 @@
     --border-w: inset -1px -1px var(--frame), inset 1px 1px var(--face);
     --border-wi: inset -2px -2px var(--shadow), inset 2px 2px var(--highlight);
     --bg: #ffcccc;
-    font-family:"굴림","Gulim","MS Sans Serif",Arial,sans-serif;
+    font-family:"Limgul12","굴림","Gulim",sans-serif;
   }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font-size: 12px; -webkit-font-smoothing: none; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; -webkit-font-smoothing: none; }
   ::-webkit-scrollbar { width: 16px; height: 16px; }
   ::-webkit-scrollbar-track { background: var(--scroll-track); }
   ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); box-shadow: var(--border-r), var(--border-ri); }
-  .wrap { max-width: 480px; margin: 0 auto; padding: 20px 16px 64px; }
+  .layout { max-width: 700px; margin: 0 auto; padding: 20px 16px 64px; display: flex; align-items: flex-start; gap: 16px; }
+  .wrap { flex: 1; min-width: 0; }
+  .side.card { position: sticky; top: 56px; width: 200px; flex-shrink: 0; margin-bottom: 0; padding: 0 6px 6px; }
+  .side .card-title { margin: 0 -6px 6px; }
+  .side-panel { background: #fff; box-shadow: var(--border-s), var(--border-si); padding: 6px 8px; margin-bottom: 6px; font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; line-height: 1.5; }
+  .side-panel:last-child { margin-bottom: 0; }
+  .tree, .tree ul { list-style: none; margin: 0; padding: 0; }
+  .tree ul { margin-left: 6px; }
+  .tree ul li { position: relative; padding-left: 16px; }
+  .tree ul li::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px dotted var(--dot); }
+  .tree ul li:last-child::before { bottom: auto; height: 0.75em; }
+  .tree ul li::after { content: ''; position: absolute; left: 0; top: 0.75em; width: 12px; border-top: 1px dotted var(--dot); }
+  .tree-group { font-weight: 700; }
+  .nav-item { color: var(--text); text-decoration: none; }
+  .nav-item:hover { text-decoration: underline; }
+  .nav-item.active { color: var(--frame); font-weight: 700; }
+  .side-links .nav-item { display: block; width: fit-content; }
+  .side-sep { border-top: 1px dotted var(--dot); margin: 6px 0; }
+  .side-btn {
+    display: block; text-align: center; padding: 4px 6px; margin-bottom: 4px; color: var(--text); text-decoration: none; font-weight: 700;
+    background: var(--surface); box-shadow: var(--border-r), var(--border-ri);
+  }
+  .side-btn:hover { background: var(--highlight); }
+  .side-btn:active { box-shadow: var(--border-s), var(--border-si); }
+  .side-versions { margin-top: 6px; padding-top: 4px; border-top: 1px dotted var(--dot); font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; color: var(--text-dim); line-height: 1.5; }
+  .side-versions div { display: flex; justify-content: space-between; gap: 6px; }
+  .side-versions b { font-weight: 400; color: var(--text); }
+  .notice-body { line-height: 1.7; }
+  .notice-body h3 { font-size: 13px; font-family: "Limgul13", "굴림", "Gulim", sans-serif; margin: 0 0 6px; }
+  .notice-body h4 { font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; margin: 14px 0 4px; }
+  .notice-body p, .notice-body ul { margin: 0 0 8px; }
+  .notice-body ul { padding-left: 18px; }
+  .notice-body hr { border: none; border-top: 1px solid var(--frame); margin: 12px 0; }
+  .notice-body code { font-size: 11px; font-family: "LimgulMono11", Consolas, monospace; }
+  .notice-body a { color: var(--shadow); word-break: break-all; }
+  .view:not(.active) { display: none; }
+  /* 2차 지인용 화면: 타타 코코도우미 기본 파란색 (js/theme-defaults.js) */
+  body.friend {
+    --surface:#e5f6ff; --face:#fafdff; --highlight:#ebfaff;
+    --shadow:#2093fe; --frame:#264d8c;
+    --title-l:#2093fe; --title-r:#85f9d5; --title-text:#ffffff;
+    --text:#001f52; --text-dim:#004b85;
+    --field-bg:#fffdeb; --scroll-thumb:#ffc829; --scroll-track:#ffffff;
+    --dot:#7a9cc6; --check:#2093fe;
+    --bg:#cfe9ff;
+    --border-r: inset -1px -1px var(--frame), inset 1px 1px var(--highlight);
+    --border-ri: inset -2px -2px var(--shadow), inset 2px 2px var(--face);
+    --border-s: inset -1px -1px var(--highlight), inset 1px 1px var(--frame);
+    --border-si: inset -2px -2px var(--face), inset 2px 2px var(--shadow);
+    --border-w: inset -1px -1px var(--frame), inset 1px 1px var(--face);
+    --border-wi: inset -2px -2px var(--shadow), inset 2px 2px var(--highlight);
+  }
+  /* 추천인 칸은 2차 지인용 화면에서만 (필수) */
+  body:not(.friend) .ref-wrap { display: none; }
+  /* 지인(분홍) 화면에만 보이는 문구 */
+  body.friend .pink-only { display: none; }
+  /* 표지 */
+  body.covered { overflow: hidden; }
+  #cover { position: fixed; inset: 0; z-index: 1000; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 16px; overflow-y: auto; }
+  /* 표지는 모노톤(회색조) */
+  #cover {
+    --surface:#ececec; --face:#fafafa; --highlight:#ffffff;
+    --shadow:#6a6a6a; --frame:#333333;
+    --title-l:#4a4a4a; --title-r:#d6d6d6; --title-text:#ffffff;
+    --text:#222222; --text-dim:#555555;
+    --field-bg:#ffffff; --dot:#999999; --bg:#f6f6f6;
+    --border-r: inset -1px -1px var(--frame), inset 1px 1px var(--highlight);
+    --border-ri: inset -2px -2px var(--shadow), inset 2px 2px var(--face);
+    --border-s: inset -1px -1px var(--highlight), inset 1px 1px var(--frame);
+    --border-si: inset -2px -2px var(--face), inset 2px 2px var(--shadow);
+    --border-w: inset -1px -1px var(--frame), inset 1px 1px var(--face);
+    --border-wi: inset -2px -2px var(--shadow), inset 2px 2px var(--highlight);
+  }
+  .cover-bg { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .cover-card { position: relative; }
+  #cover[hidden] { display: none; }
+  .cover-card { width: 320px; max-width: 100%; margin: 0; }
+  .cover-img { height: 220px; margin-bottom: 12px; background: var(--field-bg); box-shadow: var(--border-s), var(--border-si); overflow: hidden; }
+  .cover-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cover-status { margin-top: 6px; font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; color: var(--danger); }
+  .cover-status:empty { display: none; }
+  .cover-loading { padding: 2px 0; }
+  .cover-loading[hidden] { display: none; }
+  .cover-loading-text { font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; margin-bottom: 4px; }
+  .cover-bar { display: flex; gap: 2px; height: 18px; padding: 2px; background: var(--field-bg); box-shadow: var(--border-s), var(--border-si); overflow: hidden; }
+  .cover-bar i { flex: none; width: 8px; background: var(--title-l); }
+  .cover-pct { margin-top: 3px; text-align: right; font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; }
+  #cover { transition: opacity .45s; }
+  #cover.leaving { opacity: 0; }
+  .cover-alt { display: block; width: fit-content; margin: 6px auto 0; font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; color: var(--text-dim); }
+  @media (max-width: 680px) {
+    .layout { flex-direction: column; align-items: stretch; }
+    .side.card { position: static; width: auto; }
+  }
   .titlebar {
     position: sticky; top: 0; z-index: 10;
     background: linear-gradient(90deg, var(--title-l), var(--title-r));
     border-bottom: 2px solid var(--frame);
   }
-  .titlebar-inner { max-width: 480px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px; }
-  .titlebar h1 { font-size: 18px; margin: 0; font-weight: 900; color: var(--title-text); letter-spacing: .3px; }
-  p.desc { color: var(--text-dim); margin-top: 0; margin-bottom: 16px; font-size: 12px; line-height: 1.6; padding: 0 2px; }
+  .titlebar-inner { max-width: 700px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; gap: 8px; }
+  .titlebar h1 { font-size: 18px; font-family: "Limgul18", "굴림", "Gulim", sans-serif; margin: 0; font-weight: 900; color: var(--title-text); letter-spacing: .3px; }
+  p.desc { color: var(--text-dim); margin-top: 0; margin-bottom: 16px; font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; line-height: 1.6; padding: 0 2px; }
   .card { background: var(--surface); box-shadow: var(--border-w), var(--border-wi); padding: 0 14px 14px; margin-bottom: 16px; }
   .card.win-collapsed { padding-bottom: 0; }
   .card.win-collapsed > *:not(.card-title) { display: none !important; }
   .card-title {
-    font-size: 12px; color: var(--title-text); margin: 0 -14px 12px; font-weight: 700;
+    font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; color: var(--title-text); margin: 0 -14px 12px; font-weight: 700;
     padding: 3px 6px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
     background: linear-gradient(90deg, var(--title-l), var(--title-r));
     box-shadow: var(--border-r), var(--border-ri);
@@ -55,41 +149,53 @@
   .card-title .win-btn:active { box-shadow: var(--border-s), var(--border-si); }
   .card-title .win-max::after { content: ''; display: block; width: 7px; height: 6px; border: 1px solid currentColor; }
   .card-title span.card-title-text { flex: 1; min-width: 0; }
-  .hint { font-size: 11px; color: var(--text-dim); margin: 0 0 10px; line-height: 1.6; }
+  .apply .hint { white-space: pre-line; }
+  .hint { font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; color: var(--text-dim); margin: 0 0 10px; line-height: 1.6; }
   form { display: flex; gap: 8px; }
-  input[type=text] {
+  input[type=text], input[type=email], input[type=password], textarea {
     flex: 1; min-width: 0; background: var(--field-bg); border: none; color: var(--text);
     box-shadow: var(--border-s), var(--border-si);
-    padding: 7px 8px; font-size: 13px; font-family: inherit; outline: none;
+    padding: 7px 8px; font-size: 13px; font-family: "Limgul13", "굴림", "Gulim", sans-serif; outline: none;
   }
   button.primary, button.ghost {
     border: none; background: var(--surface); color: var(--text);
     box-shadow: var(--border-r), var(--border-ri);
     cursor: pointer; font-family: inherit; font-weight: 700; flex-shrink: 0;
   }
-  button.primary { padding: 7px 16px; font-size: 13px; }
-  button.ghost { padding: 4px 10px; font-size: 11px; }
+  button.primary { padding: 7px 16px; font-size: 13px; font-family: "Limgul13", "굴림", "Gulim", sans-serif; }
+  button.ghost { padding: 4px 10px; font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; }
   button.primary:hover, button.ghost:hover { background: var(--highlight); }
   button.primary:active, button.ghost:active { box-shadow: var(--border-s), var(--border-si); }
   button:disabled { opacity: 0.5; cursor: not-allowed; }
   .result { margin-top: 12px; }
   .result:empty { display: none; }
+  .prog-list { margin-top: 10px; background: var(--field-bg); box-shadow: var(--border-s), var(--border-si); }
+  .prog { display: flex; align-items: center; gap: 10px; padding: 10px; }
+  .prog + .prog { border-top: 1px dotted var(--dot); }
+  .prog-icon { width: 40px; height: 40px; flex-shrink: 0; image-rendering: auto; }
+  .prog-info { flex: 1; min-width: 0; }
+  .prog-name { font-weight: 700; }
+  .prog-desc { font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; color: var(--text-dim); line-height: 1.5; }
+  .prog-status { font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; }
+  .prog-status:empty { display: none; }
+  .prog-status.error { color: var(--error, #c0392b); }
+  .prog-dl { flex-shrink: 0; }
   .beta-ok { padding: 10px; background: var(--face); box-shadow: var(--border-r), var(--border-ri); }
   .beta-ok .apply-title { margin-bottom: 6px; }
   .beta-guide {
     max-height: 280px; overflow-y: auto; padding: 8px 10px; line-height: 1.7;
     background: var(--field-bg); box-shadow: var(--border-s), var(--border-si);
   }
-  .beta-guide h3 { font-size: 13px; margin: 0 0 6px; }
+  .beta-guide h3 { font-size: 13px; font-family: "Limgul13", "굴림", "Gulim", sans-serif; margin: 0 0 6px; }
   .beta-guide hr { border: none; border-top: 1px solid var(--frame); margin: 12px 0; }
-  .beta-guide h4 { font-size: 12px; margin: 14px 0 4px; }
+  .beta-guide h4 { font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; margin: 14px 0 4px; }
   .beta-guide p, .beta-guide ul { margin: 0 0 8px; }
   .beta-guide ul { padding-left: 18px; }
-  .beta-guide code { font-family: Consolas, "굴림체", monospace; font-size: 11px; }
+  .beta-guide code { font-size: 11px; font-family: "LimgulMono11", Consolas, monospace; }
   .beta-guide a { color: var(--shadow); word-break: break-all; }
   .beta-agree { display: flex; align-items: flex-start; gap: 6px; margin-top: 10px; cursor: pointer; }
   .beta-agree.locked { color: var(--text-dim); cursor: not-allowed; }
-  .beta-agree input { accent-color: #fe7c96; margin-top: 2px; }
+  .beta-agree input { accent-color: var(--check); margin-top: 2px; }
   .beta-ok .actions { display: flex; justify-content: flex-end; margin-top: 8px; }
   .patch-notes { padding: 8px 10px; background: var(--field-bg); box-shadow: var(--border-s), var(--border-si); line-height: 1.7; }
   .patch-notes .ver { font-weight: 700; margin-bottom: 2px; }
@@ -99,32 +205,191 @@
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
     padding: 8px; background: var(--face); box-shadow: var(--border-r), var(--border-ri);
   }
-  .pw span { font-family: Consolas, "굴림체", monospace; font-size: 16px; font-weight: 700; word-break: break-all; }
-  .msg { color: var(--danger); font-size: 12px; }
+  .pw span { font-size: 16px; font-family: "LimgulMono16", Consolas, monospace; font-weight: 700; word-break: break-all; }
+  .msg { color: var(--danger); font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; }
   .apply { margin-top: 10px; padding: 10px; background: var(--face); box-shadow: var(--border-s), var(--border-si); }
   .apply-title { font-weight: 700; margin-bottom: 4px; }
   .apply .field { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
-  .apply .field label { width: 44px; flex-shrink: 0; font-size: 11px; color: var(--text-dim); }
+  .apply .field label { width: 44px; flex-shrink: 0; font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; color: var(--text-dim); }
   .apply .actions { display: flex; justify-content: flex-end; }
-  .apply-status { font-size: 12px; margin-top: 6px; }
+  .apply-status { font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; margin-top: 6px; }
   .apply-status.error { color: var(--danger); }
+  .ref-wrap { margin-top: 8px; }
+  .memo-wrap { margin-top: 8px; }
+  .field-pair { display: flex; gap: 10px; }
+  .field-pair .field { flex: 1; min-width: 0; }
+  /* 추천인 입력칸은 닉네임 칸과 같은 너비 (줄 절반 - 라벨 44px - 간격 8px) */
+  .ref-wrap .field input.ref { flex: none; width: calc((100% - 10px) / 2 - 52px); }
+  /* 2차 지인 화면: 추천인 칸이 닉네임 위로 */
+  body.friend .ref-wrap { margin: 0 0 8px; }
+  /* 유튜브 BGM 창 (유튜브 규정상 플레이어는 200×200 이상, 숨기지 않음) */
+  .bgm-win { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: 384px; min-width: 160px; max-width: min(680px, calc(100vw - 32px)); margin: 0; resize: horizontal; overflow: hidden; }
+  .bgm-win[hidden] { display: none; }
+  .bgm-win .card-title { cursor: move; user-select: none; touch-action: none; }
+  .bgm-win.dragging iframe { pointer-events: none; }
+  .bgm-win iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; } /* 영상 비율(16:9) 그대로 → 위아래 검은 띠 없음. 356×200 */
+  .apply textarea.memo { min-height: 80px; }
+  .ref-wrap .ref-hint { margin-bottom: 6px; }
+  .ref-status { font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; margin: -2px 0 6px 52px; color: var(--text-dim); }
+  .ref-status.error { color: var(--danger); }
+  textarea { display: block; width: 100%; min-height: 140px; resize: vertical; line-height: 1.6; }
+  #contactForm { display: block; }
+  .contact-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .contact-row label { flex-shrink: 0; font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; color: var(--text-dim); }
+  .contact-row input { flex: 1; min-width: 0; }
+  #contactForm textarea { min-height: 220px; }
+  .contact .actions { display: flex; justify-content: flex-end; margin-top: 8px; }
+  .usage { line-height: 1.7; }
+  .usage-imgs img { display: block; width: 100%; height: auto; margin-bottom: 10px; box-shadow: var(--border-s), var(--border-si); }
+  .usage-imgs a:last-child img { margin-bottom: 0; }
+  .usage-intro { margin-bottom: 12px; }
+  .usage-intro p { margin: 0 0 8px; }
+  .usage-intro a { color: var(--shadow); }
+  .update-notes { margin-top: 14px; }
+  #updatesMount .update-notes:first-child { margin-top: 0; }
+  .notes-list {
+    max-height: 300px; overflow-y: auto; padding: 8px 10px; line-height: 1.7;
+    background: var(--field-bg); box-shadow: var(--border-s), var(--border-si);
+  }
+  .notes-entry + .notes-entry { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--frame); }
+  .notes-entry .ver { font-weight: 700; }
+  .notes-entry .date { font-weight: 400; color: var(--text-dim); margin-left: 6px; }
+  .notes-entry .notes { white-space: pre-line; }
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/MonadABXY/limgul-font@main/limgul.css" />
 </head>
-<body>
+<body class="covered">
+<div id="cover">
+  <svg class="cover-bg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <pattern id="cvDots" width="9" height="12" patternUnits="userSpaceOnUse"><rect x="3" y="1" width="2" height="3" fill="#444"/><rect x="3" y="6" width="2" height="3" fill="#444"/></pattern>
+      <pattern id="cvFine" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="#777"/></pattern>
+      <pattern id="cvTone" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="3.2" fill="#666"/></pattern>
+      <radialGradient id="cvFade"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <mask id="cvMask"><circle cx="720" cy="770" r="230" fill="url(#cvFade)"/></mask>
+      <linearGradient id="cvVert" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.05"/><stop offset="0.45" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0.5"/></linearGradient>
+      <mask id="cvShade" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="800"><rect width="1200" height="800" fill="url(#cvVert)"/></mask>
+      <filter id="cvBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>
+    </defs>
+    <g mask="url(#cvShade)">
+    <!-- 점(아스키) 큰 별 -->
+    <path d="M179.3,227.4 L308.1,429.5 L544.4,390.0 L392.0,574.9 L502.7,787.5 L279.7,699.7 L111.7,870.6 L126.3,631.4 L-88.1,524.5 L143.9,464.4Z" fill="url(#cvDots)" opacity=".75"/>
+    <path d="M1102.7,-115.3 L1111.9,95.9 L1310.0,170.0 L1111.9,244.1 L1102.7,455.3 L971.1,289.8 L767.3,346.3 L884.0,170.0 L767.3,-6.3 L971.1,50.2Z" fill="url(#cvDots)" opacity=".7"/>
+    <!-- 겹선 별 -->
+    <path d="M773.2,-54.1 L787.7,11.3 L853.6,23.5 L795.9,57.5 L804.6,123.9 L754.4,79.5 L694.0,108.3 L720.7,46.9 L674.6,-1.6 L741.3,4.8Z" fill="none" stroke="#6e6e78" stroke-width="5"/>
+    <path d="M769.7,-29.3 L780.4,18.9 L828.9,27.8 L786.4,52.9 L792.9,101.8 L755.9,69.1 L711.4,90.4 L731.0,45.1 L697.1,9.3 L746.2,14.0Z" fill="none" stroke="#6e6e78" stroke-width="3"/>
+    <!-- 망점 테두리 별 -->
+    <path d="M549.0,365.6 L582.0,431.8 L655.9,427.3 L603.1,479.2 L630.3,548.0 L564.6,513.9 L507.5,560.9 L519.7,487.9 L457.3,448.2 L530.5,437.2Z" fill="none" stroke="url(#cvFine)" stroke-width="16" stroke-linejoin="round"/>
+    <!-- 번진 별 -->
+    <path d="M259.0,178.8 L265.7,214.8 L301.5,222.8 L269.3,240.3 L272.8,276.7 L246.2,251.5 L212.6,266.1 L228.4,233.0 L204.1,205.6 L240.4,210.4Z" fill="#8a8a8a" filter="url(#cvBlur)"/>
+    <path d="M255.9,196.5 L260.3,220.1 L283.7,225.3 L262.6,236.7 L264.9,260.6 L247.5,244.1 L225.5,253.6 L235.9,232.0 L220.0,214.0 L243.7,217.2Z" fill="#9a9a9a"/>
+    <path d="M1000.0,500.0 L1009.3,550.7 L1060.0,560.0 L1009.3,569.3 L1000.0,620.0 L990.7,569.3 L940.0,560.0 L990.7,550.7Z" fill="#8a8a8a" filter="url(#cvBlur)"/>
+    <path d="M1000.0,524.0 L1005.6,554.4 L1036.0,560.0 L1005.6,565.6 L1000.0,596.0 L994.4,565.6 L964.0,560.0 L994.4,554.4Z" fill="#777"/>
+    <!-- 망점 번짐 별 -->
+    <g mask="url(#cvMask)"><path d="M668.2,576.8 L759.4,667.3 L887.7,661.1 L829.8,775.8 L875.4,895.9 L748.5,876.3 L648.3,956.7 L627.7,829.9 L520.3,759.5 L634.5,700.8Z" fill="url(#cvTone)"/></g>
+    <path d="M59.5,-26.4 L86.9,5.8 L127.3,-6.9 L105.2,29.1 L129.7,63.6 L88.6,53.7 L63.5,87.7 L60.1,45.5 L20.0,32.1 L59.1,15.9Z" fill="none" stroke="#bbb" stroke-width="10"/>
+    <path d="M59.5,-26.4 L86.9,5.8 L127.3,-6.9 L105.2,29.1 L129.7,63.6 L88.6,53.7 L63.5,87.7 L60.1,45.5 L20.0,32.1 L59.1,15.9Z" fill="#999"/>
+    <!-- 반짝이·하트 -->
+    <path d="M40.0,214.0 L44.0,236.0 L66.0,240.0 L44.0,244.0 L40.0,266.0 L36.0,244.0 L14.0,240.0 L36.0,236.0Z" fill="#7a7a86"/>
+    <path d="M25.0,286.0 L27.2,297.8 L39.0,300.0 L27.2,302.2 L25.0,314.0 L22.8,302.2 L11.0,300.0 L22.8,297.8Z" fill="#7a7a86"/>
+    <path d="M570.0,668.0 L573.4,686.6 L592.0,690.0 L573.4,693.4 L570.0,712.0 L566.6,693.4 L548.0,690.0 L566.6,686.6Z" fill="#7a7a86"/>
+    <path d="M1150.0,362.0 L1152.8,377.2 L1168.0,380.0 L1152.8,382.8 L1150.0,398.0 L1147.2,382.8 L1132.0,380.0 L1147.2,377.2Z" fill="#7a7a86"/>
+    <path d="M900,700.2 C900,686.6 881.3,686.6 881.3,700.2 C881.3,712.1 900,717.2 900,724 C900,717.2 918.7,712.1 918.7,700.2 C918.7,686.6 900,686.6 900,700.2Z" fill="none" stroke="#999" stroke-width="2"/>
+    <path d="M950,717.0 C950,701.0 928.0,701.0 928.0,717.0 C928.0,731.0 950,737.0 950,745 C950,737.0 972.0,731.0 972.0,717.0 C972.0,701.0 950,701.0 950,717.0Z" fill="none" stroke="#999" stroke-width="2"/>
+    </g>
+  </svg>
+  <div class="card cover-card">
+    <div class="card-title"><span class="card-title-text">NEEDY-EXPtensions</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <div class="cover-img"><img src="img/cover.png" alt="" /></div>
+    <form id="gateForm">
+      <input type="password" placeholder="암호" autocomplete="off" autofocus />
+      <button type="submit" class="primary">입장</button>
+    </form>
+    <div class="cover-status"></div>
+    <a href="#" class="cover-alt" id="gateAlt">암호를 모르는 경우</a>
+    <div class="cover-loading" hidden>
+      <div class="cover-loading-text">로딩 중...</div>
+      <div class="cover-bar"></div>
+      <div class="cover-pct">0%</div>
+    </div>
+  </div>
+</div>
 <div class="titlebar"><div class="titlebar-inner"><h1>EXP-TENSIONS PAGE</h1></div></div>
-<div class="wrap">
-  <p class="desc">악용 방지를 위해 조회 시각, 입력한 아이디, 조회 결과가 기록됩니다. 기록은 운영자만 볼 수 있으며 외부에 공개되지 않습니다.</p>
+<div class="layout">
+  <aside class="side card">
+    <div class="card-title"><span class="card-title-text">MENU</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <nav>
+      <div class="side-panel">
+        <ul class="tree">
+          <li><span class="tree-group">프로그램 안내</span>
+            <ul>
+              <li><a class="nav-item" href="#lookup">조회·다운로드</a></li>
+              <li><a class="nav-item" href="#usage">사용법</a>
+                <ul>
+                  <li><a class="nav-item" href="#usage-helper">TATA_ccHelper</a></li>
+                  <li><a class="nav-item" href="#usage-foldering">TATA_ccFoldering</a></li>
+                  <li><a class="nav-item" href="#usage-beta">TATA_ccHelper-beta</a></li>
+                </ul>
+              </li>
+              <li><a class="nav-item" href="#updates">업데이트 내역</a></li>
+            </ul>
+          </li>
+          <li><span class="tree-group">베타테스트</span>
+            <ul>
+              <li><a class="nav-item" href="#beta">코코도우미-beta</a></li>
+            </ul>
+          </li>
+          <li><span class="tree-group">신청·문의</span>
+            <ul>
+              <li><a class="nav-item" href="#whitelist">화이트리스트 신청</a></li>
+              <li><a class="nav-item" href="#contact">마음의 편지</a></li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <div class="side-panel side-links">
+        <a class="nav-item tree-group" href="#notice">이용 안내 · 라이선스</a>
+        <div class="side-versions" id="sideVersions"></div>
+        <div class="side-sep" id="tistorySep" hidden></div>
+        <a class="side-btn" id="tistoryLink" href="#" target="_blank" rel="noopener" hidden>티스토리 ↗</a>
+      </div>
+    </nav>
+  </aside>
+
+  <main class="wrap">
+  <section class="view" id="view-lookup">
+  <p class="desc">악용 방지를 위해 조회 시각, 입력한 아이디, 조회 결과가 기록됩니다.<br />기록은 관리자만 볼 수 있으며 외부에 공개되지 않습니다.</p>
 
   <div class="card">
-    <div class="card-title"><span class="card-title-text">티스토리 비밀번호 조회</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
-    <p class="hint">본인 트위터 아이디를 입력하세요. (@ 포함 여부, 대소문자 무관)</p>
+    <div class="card-title"><span class="card-title-text">비밀번호 조회</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <p class="hint">본인의 X(구 Twitter) 아이디를 입력하세요. (@ 포함 여부, 대소문자 무관)<span class="pink-only"><br /><br />화이트리스트 자격은 관리자와 X 맞팔로우 상태인 계정, 관리자가 참여한 TRPG 세션 참여 이력이 있는 이용자의 계정에 한해 부여됩니다.</span></p>
     <form id="pwForm">
-      <input type="text" placeholder="아이디" autocomplete="off" spellcheck="false" autofocus />
+      <input type="text" placeholder="아이디" autocomplete="off" spellcheck="false" />
       <button type="submit" class="primary">조회</button>
     </form>
     <div class="result"></div>
   </div>
 
+  <div class="card">
+    <div class="card-title"><span class="card-title-text">프로그램 다운로드</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <p class="hint">비밀번호를 입력해 정식 버전 파일을 바로 받을 수 있습니다.</p>
+    <form id="downloadForm">
+      <input type="password" placeholder="비밀번호" autocomplete="off" />
+      <button type="submit" class="primary">조회</button>
+    </form>
+    <div class="apply-status"></div>
+    <div class="prog-list" id="progList" hidden></div>
+  </div>
+  </section>
+
+  <section class="view" id="view-updates">
+  <div class="card">
+    <div class="card-title"><span class="card-title-text">업데이트 내역</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <div id="updatesMount"></div>
+  </div>
+  </section>
+
+  <section class="view" id="view-beta">
   <div class="card">
     <div class="card-title"><span class="card-title-text">베타테스터 모집/버전 업데이트</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
     <p class="hint">아래에 본인 트위터 아이디를 입력해서 베타테스트에 참여할 수 있습니다! 신규 베타 버전도 동일한 방법으로 다운로드 가능합니다. (@ 포함 여부, 대소문자 무관)</p>
@@ -134,6 +399,96 @@
       <button type="submit" class="primary">조회</button>
     </form>
     <div class="result"></div>
+  </div>
+  </section>
+
+  <section class="view" id="view-usage">
+  <div class="card">
+    <div class="card-title"><span class="card-title-text">사용법</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <div class="usage">
+      <p>사용법을 볼 프로그램을 고르세요.</p>
+      <ul>
+        <li><a class="nav-item" href="#usage-helper">TATA_ccHelper</a></li>
+        <li><a class="nav-item" href="#usage-foldering">TATA_ccFoldering</a></li>
+        <li><a class="nav-item" href="#usage-beta">TATA_ccHelper-beta</a></li>
+      </ul>
+    </div>
+  </div>
+  </section>
+
+  <section class="view" id="view-usage-helper">
+  <div class="card">
+    <div class="card-title"><span class="card-title-text">TATA_ccHelper</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <div class="usage">
+      <p>(사용법 준비 중)</p>
+    </div>
+  </div>
+  </section>
+
+  <section class="view" id="view-usage-foldering">
+  <div class="card">
+    <div class="card-title"><span class="card-title-text">TATA_ccFoldering</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <div class="usage">
+      <p>(사용법 준비 중)</p>
+    </div>
+  </div>
+  </section>
+
+  <section class="view" id="view-usage-beta">
+  <div class="card">
+    <div class="card-title"><span class="card-title-text">TATA_ccHelper-beta</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <div class="usage usage-intro">
+      <p>코코도우미는 코코포리아에 '스탠딩 미리보기', '문자기호 텍스트대치', '스크립트 자동 전송', '신규 메시지 알림 전송', '메모장', '채팅탭 멀티뷰 및 분할' 등의 기능을 추가하는 확장프로그램입니다. (<a href="#usage-helper">코코도우미</a>) 공개배포 및 유료화 예정은 없습니다.</p>
+      <p>코코도우미 베타는 코코도우미에 '맞춤법 검사기', '유의어/반의어 추천', '국어사전, 유의어 사전' 등의 기능을 추가한 '바른말도우미'를 포함한 버전입니다. 자세한 정보는 아래를 참고해주세요!</p>
+    </div>
+    <div class="usage usage-imgs">
+        <a href="img/beta-usage/01.webp" target="_blank" rel="noopener"><img src="img/beta-usage/01.webp" alt="코코도우미 베타 사용법 1" loading="lazy" /></a>
+        <a href="img/beta-usage/02.webp" target="_blank" rel="noopener"><img src="img/beta-usage/02.webp" alt="코코도우미 베타 사용법 2" loading="lazy" /></a>
+        <a href="img/beta-usage/03.webp" target="_blank" rel="noopener"><img src="img/beta-usage/03.webp" alt="코코도우미 베타 사용법 3" loading="lazy" /></a>
+        <a href="img/beta-usage/04.webp" target="_blank" rel="noopener"><img src="img/beta-usage/04.webp" alt="코코도우미 베타 사용법 4" loading="lazy" /></a>
+        <a href="img/beta-usage/05.webp" target="_blank" rel="noopener"><img src="img/beta-usage/05.webp" alt="코코도우미 베타 사용법 5" loading="lazy" /></a>
+    </div>
+  </div>
+  </section>
+
+  <section class="view" id="view-whitelist">
+  <div class="card">
+    <div class="card-title"><span class="card-title-text">화이트리스트 신청</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <div id="whitelistMount"></div>
+  </div>
+  </section>
+
+  <section class="view" id="view-contact">
+  <div class="card contact">
+    <div class="card-title"><span class="card-title-text">마음의 편지</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <p class="hint">해담이에게 마편을 써보아요~~<br />닉네임과 이메일 주소는 선택 입력 사항입니다. 답변을 원하지 않을 시 공란으로 두세요!</p>
+    <form id="contactForm">
+      <div class="contact-row">
+        <label>닉네임</label><input type="text" name="nick" maxlength="30" placeholder="선택 입력" autocomplete="off" spellcheck="false" />
+        <label>X 아이디</label><input type="text" name="xid" maxlength="50" placeholder="선택 입력" autocomplete="off" spellcheck="false" />
+      </div>
+      <div class="contact-row">
+        <label>이메일</label><input type="email" name="email" maxlength="100" placeholder="선택 입력" autocomplete="off" spellcheck="false" />
+      </div>
+      <textarea name="body" maxlength="2000" placeholder="내용 입력"></textarea>
+      <div class="actions"><button type="submit" class="primary">전송</button></div>
+    </form>
+    <div class="apply-status"></div>
+  </div>
+  </section>
+
+  <section class="view" id="view-notice">
+  <div class="card">
+    <div class="card-title"><span class="card-title-text">이용 안내 · 라이선스</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <div class="notice-body">
+      <!-- 이용 안내 · 라이선스 내용을 여기에 적으세요 -->
+    </div>
+  </div>
+  </section>
+  </main>
+  <div class="card bgm-win" id="bgmWin" hidden>
+    <div class="card-title"><span class="card-title-text">NOW PLAYING...</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button></span></div>
+    <div class="bgm-player"></div>
   </div>
 </div>
 
@@ -167,14 +522,30 @@
 
 <script>
 const API_URL = "https://script.google.com/macros/s/AKfycbzUhAPisD5O2mNXU0kuJ1-vHIT17QvTPKEcpv7KR9P_BArGgZ_fitHCWaBiRT01uZ6fSg/exec";
+// 정식 버전 업데이트 내역 JSON 주소 (gist 등, 비워 두면 숨김). 형식은 아래 renderUpdateNotes 참고
+const OFFICIAL_NOTES_URL = "https://gist.githubusercontent.com/expectorant011/27070f63ea14c403449bd532c89ec438/raw/TATACChelper.json";
+// 티스토리 주소 (비워 두면 메뉴에서 숨김)
+const TISTORY_URL = "";
 // 패치노트: 확장 프로그램 업데이트 확인용 gist의 version, notes를 보여준다 (url은 쓰지 않음)
+// BGM 유튜브 영상 (주소 전체 또는 영상 ID). 비워 두면 BGM 창을 띄우지 않음. 표지에서 들어갈 때 재생 시작
+const BGM_YOUTUBE = "https://www.youtube.com/watch?v=NCa2AIrgv1s";
 const PATCH_NOTES_URL = "https://gist.githubusercontent.com/expectorant011/b08fa435df3af9ce8fff1abad1dd9658/raw/TATACChelper-beta.json";
 // ==========================================================
+
+// 이 브라우저에만 저장 (표지 암호, 조회한 아이디·비밀번호 자동 입력용)
+const GATE_KEY = 'gateCode';
+const store = {
+  get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set: (k, v) => { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) {} },
+};
+const isFriend = () => document.body.classList.contains('friend');
 
 const APPLY_TEXT = {
   apply: {
     title: '화이트리스트 신청',
-    hint: '닉네임과 맞팔로우 상태의 X(구 Twitter) 아이디를 남기면 운영자에게 전달됩니다. 같은 아이디는 1일 1회까지만 화이트리스트 신청 가능합니다.',
+    hint: '닉네임과 맞팔로우 상태의 X(구 Twitter) 아이디를 남기면 운영자에게 전달됩니다.\n같은 아이디는 1일 1회까지만 화이트리스트 신청 가능합니다.\n\n화이트리스트 자격은 관리자와 X(구 Twitter) 맞팔로우 상태인 계정, 관리자가 참여한 TRPG 세션 참여 이력이 있는 이용자의 계정에 한해 부여됩니다.',
+    refHint: '화이트리스트에 등록된 기존 이용자의 아이디를 적어주세요.',
+    friendHint: '닉네임과 X(구 Twitter) 아이디를 남기면 운영자에게 전달됩니다.\n같은 아이디는 1일 1회까지만 화이트리스트 신청 가능합니다.',
   },
   beta_apply: {
     title: '베타테스트 신청',
@@ -184,6 +555,11 @@ const APPLY_TEXT = {
 
 function api(params) {
   return fetch(API_URL + '?' + new URLSearchParams(params)).then(r => r.json());
+}
+
+// 긴 내용(문의)은 POST로 보낸다
+function apiPost(params) {
+  return fetch(API_URL, { method: 'POST', body: new URLSearchParams(params) }).then(r => r.json());
 }
 
 function msg(text) {
@@ -201,37 +577,99 @@ function buildApplyBox(id, action) {
   box.innerHTML = `
     <div class="apply-title"></div>
     <p class="hint"></p>
-    <div class="field"><label>닉네임</label><input type="text" class="nick" maxlength="30" autocomplete="off" spellcheck="false" /></div>
-    <div class="field"><label>아이디</label><input type="text" class="aid" maxlength="50" autocomplete="off" spellcheck="false" /></div>
-    <div class="actions"><button type="button" class="primary">신청</button></div>
+    <div class="field-pair">
+      <div class="field"><label>닉네임</label><input type="text" class="nick" maxlength="30" autocomplete="off" spellcheck="false" /></div>
+      <div class="field"><label>아이디</label><input type="text" class="aid" maxlength="50" autocomplete="off" spellcheck="false" /></div>
+    </div>
+    <div class="field email-field"><label>이메일</label><input type="email" class="email" maxlength="100" placeholder="선택 입력 / 입력 시 화이트리스트 승인 여부 발송" autocomplete="off" spellcheck="false" /></div>
+    <div class="ref-wrap">
+      <p class="hint ref-hint"></p>
+      <div class="field"><label>추천인</label><input type="text" class="ref" maxlength="50" placeholder="선택" autocomplete="off" spellcheck="false" /><button type="button" class="ghost ref-check">검사</button></div>
+      <div class="ref-status"></div>
+    </div>
+    <div class="memo-wrap">
+      <textarea class="memo" maxlength="500" placeholder="해담이에게 편지 쓰기(선택)"></textarea>
+    </div>
+    <div class="actions"><button type="button" class="primary apply-submit">신청</button></div>
     <div class="apply-status"></div>`;
   box.querySelector('.apply-title').textContent = t.title;
+  box.dataset.action = action;
   box.querySelector('.hint').textContent = t.hint;
   const nick = box.querySelector('.nick');
   const aid = box.querySelector('.aid');
-  const btn = box.querySelector('button');
+  const ref = box.querySelector('.ref');
+  const btn = box.querySelector('.apply-submit');
   const status = box.querySelector('.apply-status');
   aid.value = id;
+  if (action === 'apply') ref.placeholder = '필수';
 
   const setStatus = (text, isError) => {
     status.textContent = text;
     status.classList.toggle('error', isError);
   };
 
+  // 추천인 칸: 화이트리스트 신청에만 있다
+  if (t.refHint) {
+    box.querySelector('.ref-hint').textContent = t.refHint;
+    const refStatus = box.querySelector('.ref-status');
+    const refBtn = box.querySelector('.ref-check');
+    const setRefStatus = (text, isError) => {
+      refStatus.textContent = text;
+      refStatus.classList.toggle('error', isError);
+    };
+    ref.addEventListener('input', () => setRefStatus('', false));
+    refBtn.onclick = async () => {
+      const r = ref.value.trim();
+      if (!r) return setRefStatus('추천인 아이디를 입력하세요.', true);
+      refBtn.disabled = true;
+      try {
+        const data = await api({ action: 'check_ref', id: r });
+        if (data.error === 'busy') setRefStatus('오늘은 검사가 제한되었습니다. 내일 다시 시도해 주세요.', true);
+        else if (data.found) setRefStatus('등록 가능한 추천인입니다.', false);
+        else setRefStatus('화이트리스트에 없는 아이디입니다.', true);
+      } catch {
+        setRefStatus('서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.', true);
+      }
+      refBtn.disabled = false;
+    };
+  } else {
+    box.querySelector('.ref-wrap').remove();
+  }
+  // 메모 칸 (선택). 화면에 맞게 안내문·추천인 위치 조정
+  const memo = box.querySelector('.memo');
+  // 이메일 칸: 화이트리스트 신청에만 (선택, 승인 여부 안내용)
+  const email = box.querySelector('.email');
+  if (action !== 'apply') box.querySelector('.email-field').remove();
+  applyMode(box);
+
   btn.onclick = async () => {
     const n = nick.value.trim();
     const a = aid.value.trim();
     if (!n || !a) return setStatus('닉네임과 아이디를 모두 입력하세요.', true);
+    const friend = isFriend();
+    if (friend && action === 'apply' && !ref.value.trim()) return setStatus('추천인 아이디를 입력하세요.', true);
+    const mail = action === 'apply' ? email.value.trim() : '';
+    if (mail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) return setStatus('이메일 형식을 확인해 주세요.', true);
     btn.disabled = true;
     btn.textContent = '신청 중...';
     try {
-      const data = await api({ action, nick: n, id: a });
+      const params = { action, nick: n, id: a };
+      if (friend && ref.value.trim()) params.ref = ref.value.trim();
+      if (!friend && action === 'apply') params.code = store.get(GATE_KEY);
+      if (memo.value.trim()) params.memo = memo.value.trim();
+      if (mail) params.email = mail;
+      const data = await apiPost(params);
       if (data.ok) {
         setStatus('신청되었습니다. 운영자가 확인 후 등록합니다.', false);
         btn.textContent = '신청 완료';
         return;
       }
-      setStatus(data.error === 'dup' ? '오늘은 이 아이디로 이미 신청했습니다. 내일 다시 시도해 주세요.' : '신청에 실패했습니다. (' + data.error + ')', true);
+      setStatus({
+        dup: '오늘은 이 아이디로 이미 신청했습니다. 내일 다시 시도해 주세요.',
+        needref: '추천인 아이디를 입력하세요.',
+        bademail: '이메일 형식을 확인해 주세요.',
+        badref: '추천인이 화이트리스트에 없습니다. 추천인 아이디를 확인해 주세요.',
+      }[data.error] || '신청에 실패했습니다. (' + data.error + ')', true);
     } catch {
       setStatus('서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.', true);
     }
@@ -239,6 +677,29 @@ function buildApplyBox(id, action) {
     btn.textContent = '신청';
   };
   return box;
+}
+
+// 2차 지인(파랑) 화면에서는 '해담이'를 '관리자'로 바꿔 보여준다 (글자·placeholder 모두)
+function friendWords(root) {
+  if (!isFriend()) return;
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    if (n.nodeValue.includes('해담이')) n.nodeValue = n.nodeValue.replaceAll('해담이', '관리자');
+  }
+  root.querySelectorAll('[placeholder*="해담이"]').forEach(el => { el.placeholder = el.placeholder.replaceAll('해담이', '관리자'); });
+}
+
+// 분홍(지인) / 파랑(2차 지인) 화면에 맞게: 파랑은 2차 지인용 안내문 + 추천인 칸을 닉네임 위로
+function applyMode(box) {
+  friendWords(box);
+  const t = APPLY_TEXT[box.dataset.action];
+  const ref = box.querySelector('.ref-wrap');
+  if (!t || !ref) return;
+  const friend = isFriend();
+  box.querySelector('.hint').textContent = friend && t.friendHint ? t.friendHint : t.hint;
+  const pair = box.querySelector(':scope > .field-pair');
+  if (friend) box.insertBefore(ref, pair);
+  else box.insertBefore(ref, pair.nextElementSibling);
 }
 
 function showPassword(password) {
@@ -263,14 +724,18 @@ function base64ToBlob(b64, mime) {
 }
 
 // 베타 파일 받기 버튼 동작 (서버가 명단을 다시 확인하고, 처음 받는 사람은 베타테스터로 등록)
-async function downloadBetaFile(id, btn, status) {
+// 서버에서 파일을 받아 바로 저장한다 (베타·정식 다운로드 공용)
+async function downloadFrom(params, btn, status, label) {
   btn.disabled = true;
   btn.textContent = '파일 받는 중...';
   status.textContent = '';
   status.classList.remove('error');
   try {
-    const data = await api({ action: 'beta_file', id });
-    if (!data.ok) throw new Error(data.error === 'nofile' ? '아직 파일이 준비되지 않았습니다.' : '파일을 받지 못했습니다. (' + data.error + ')');
+    const data = await api(params);
+    if (!data.ok) throw new Error({
+      nofile: '아직 파일이 준비되지 않았습니다.',
+      badpw: '비밀번호가 맞지 않습니다.',
+    }[data.error] || '파일을 받지 못했습니다. (' + data.error + ')');
     if (typeof data.data !== 'string') throw new Error('서버가 파일을 보내지 않았습니다. (Apps Script 배포 버전 확인 필요)');
     const url = URL.createObjectURL(base64ToBlob(data.data, data.mime));
     const a = document.createElement('a');
@@ -285,7 +750,11 @@ async function downloadBetaFile(id, btn, status) {
     status.textContent = err instanceof TypeError ? '서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.' : err.message;
     status.classList.add('error');
   }
-  btn.textContent = '베타 파일 다운로드';
+  btn.textContent = label;
+}
+
+function downloadBetaFile(id, btn, status) {
+  return downloadFrom({ action: 'beta_file', id }, btn, status, '베타 파일 다운로드');
 }
 
 // 베타 조회 성공 (처음): 배포 안내문 → (끝까지 스크롤) → 확인 체크 → 파일 받기
@@ -353,9 +822,10 @@ function showBetaTester(id) {
 }
 
 // 아이디 입력 폼 하나를 서버 조회에 연결한다
-function wireLookup(formId, { action, notfoundText, applyAction, onSuccess }) {
+function wireLookup(formId, { action, notfoundText, applyAction, onSuccess, remember }) {
   const form = document.getElementById(formId);
   const input = form.querySelector('input');
+  if (remember) input.value = store.get(remember);
   const btn = form.querySelector('button');
   const result = form.closest('.card').querySelector('.result');
 
@@ -368,13 +838,22 @@ function wireLookup(formId, { action, notfoundText, applyAction, onSuccess }) {
     btn.disabled = true;
     btn.textContent = '조회 중...';
     try {
-      const data = await api(action ? { action, id } : { id });
+      const params = action ? { action, id } : { id };
+      // 비밀번호 조회: 분홍 사이트는 표지 암호를 같이 보내 1차 명단에서, 파랑은 2차 명단에서 찾는다
+      if (!action && !isFriend()) params.code = store.get(GATE_KEY);
+      const data = await api(params);
       if (data.ok) {
+        if (remember) store.set(remember, id);
         result.append(onSuccess(data, id));
       } else if (data.error === 'notfound') {
         result.append(msg(notfoundText), buildApplyBox(id, applyAction));
       } else {
-        result.append(msg({ limit: '이미 조회한 아이디입니다.', empty: '아이디를 입력하세요.' }[data.error] || '조회에 실패했습니다.'));
+        result.append(msg({
+          limit: '이미 조회한 아이디입니다.',
+          empty: '아이디를 입력하세요.',
+          daylimit: '오늘 이 아이디로 조회할 수 있는 횟수를 넘었습니다. 내일 다시 시도해 주세요.',
+          busy: '오늘은 조회가 제한되었습니다. 내일 다시 시도해 주세요.',
+        }[data.error] || '조회에 실패했습니다.'));
       }
     } catch {
       result.append(msg('서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.'));
@@ -389,6 +868,7 @@ wireLookup('pwForm', {
   notfoundText: '등록되지 않은 아이디입니다.',
   applyAction: 'apply',
   onSuccess: data => showPassword(data.password),
+  remember: 'lookupId',
 });
 wireLookup('betaForm', {
   action: 'beta',
@@ -402,9 +882,339 @@ document.querySelectorAll('.win-min').forEach(btn => btn.addEventListener('click
 document.querySelectorAll('.win-max').forEach(btn => btn.addEventListener('click', () => btn.closest('.card').classList.remove('win-collapsed')));
 document.querySelectorAll('.win-close').forEach(btn => btn.addEventListener('click', () => {
   const card = btn.closest('.card');
-  card.querySelector('form input').value = '';
-  card.querySelector('.result').innerHTML = '';
+  card.querySelectorAll('form input, form textarea').forEach(el => { el.value = ''; });
+  card.querySelectorAll('.result, .apply-status').forEach(el => { el.textContent = ''; });
 }));
+
+// 정식 배포 중인 확장 프로그램 (썸네일·소개는 각 manifest.json에서 가져옴). key는 Code.gs의 OFFICIAL_FILES와 같아야 한다
+const PROGRAMS = [
+  { key: "helper", name: "TATA_ccHelper", desc: "스탠딩 선택, 특수문자 자동 보정, 스크립트 자동 전송, 알림 설정, 채팅 멀티 뷰 등의 기능으로 여러분의 편리한 코코포리아 생활을 도와주는 도우미 타타예요!",
+    icon: "data:image/png;base64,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" },
+  { key: "foldering", name: "TATA_ccFoldering", desc: "캐릭터, 스크린패널, 장면 목록에 폴더를 추가합니다! 캐릭터저널 검색 기능을 추가하고 여러 오류와 편의기능을 개선했어요!",
+    icon: "data:image/png;base64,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" },
+];
+
+// 정식 버전 다운로드
+(() => {
+  const form = document.getElementById('downloadForm');
+  const input = form.querySelector('input');
+  const btn = form.querySelector('button');
+  const status = form.closest('.card').querySelector('.apply-status');
+  const list = document.getElementById('progList');
+  input.value = store.get('downloadPw');
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const pw = input.value.trim();
+    if (!pw) return;
+    btn.disabled = true;
+    btn.textContent = '조회 중...';
+    status.textContent = '';
+    status.classList.remove('error');
+    list.hidden = true;
+    try {
+      const data = await api({ action: 'official_check', pw });
+      if (data.ok) store.set('downloadPw', pw);
+      else if (data.error === 'badpw') store.set('downloadPw', '');
+      if (!data.ok) throw new Error(data.error === 'badpw' ? '비밀번호가 맞지 않습니다.' : '조회에 실패했습니다. (' + data.error + ')');
+      list.innerHTML = '';
+      PROGRAMS.forEach(p => {
+        const row = document.createElement('div');
+        row.className = 'prog';
+        row.innerHTML = `
+          <img class="prog-icon" alt="" />
+          <div class="prog-info"><div class="prog-name"></div><div class="prog-desc"></div><div class="prog-status"></div></div>
+          <button type="button" class="primary prog-dl">다운로드</button>`;
+        row.querySelector('.prog-icon').src = p.icon;
+        row.querySelector('.prog-name').textContent = p.name;
+        row.querySelector('.prog-desc').textContent = p.desc;
+        const dl = row.querySelector('.prog-dl');
+        dl.addEventListener('click', async () => {
+          await downloadFrom({ action: 'file', pw, prog: p.key }, dl, row.querySelector('.prog-status'), '다운로드');
+          dl.disabled = false;
+        });
+        list.append(row);
+      });
+      list.hidden = false;
+    } catch (err) {
+      status.textContent = err instanceof TypeError ? '서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.' : err.message;
+      status.classList.add('error');
+    }
+    btn.disabled = false;
+    btn.textContent = '조회';
+  });
+})();
+
+// 화이트리스트 신청 (메뉴에서 바로 신청)
+(() => {
+  const box = buildApplyBox('', 'apply');
+  box.style.marginTop = '0';
+  box.style.boxShadow = 'none';
+  box.style.padding = '0';
+  box.style.background = 'none';
+  box.querySelector('.apply-title').remove();
+  document.getElementById('whitelistMount').append(box);
+})();
+
+// 문의 (익명 편지함)
+(() => {
+  const form = document.getElementById('contactForm');
+  const btn = form.querySelector('button');
+  const status = form.closest('.card').querySelector('.apply-status');
+  const setStatus = (text, isError) => {
+    status.textContent = text;
+    status.classList.toggle('error', isError);
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const nick = form.nick.value.trim();
+    const xid = form.xid.value.trim();
+    const email = form.email.value.trim();
+    const body = form.body.value.trim();
+    if (!body) return setStatus('내용을 입력하세요.', true);
+    btn.disabled = true;
+    btn.textContent = '전송 중...';
+    try {
+      const data = await apiPost({ action: 'contact', nick, xid, email, body });
+      if (data.ok) {
+        form.reset();
+        setStatus(email ? '전달되었습니다. 답변은 적어 주신 이메일로 보내드립니다.' : '전달되었습니다. 감사합니다!', false);
+      } else {
+        setStatus({ bademail: '이메일 형식을 확인해 주세요.', empty: '내용을 입력하세요.' }[data.error] || '보내지 못했습니다. (' + data.error + ')', true);
+      }
+    } catch {
+      setStatus('서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.', true);
+    }
+    btn.disabled = false;
+    btn.textContent = '전송';
+  });
+})();
+
+// 업데이트 내역 JSON을 그린다. 두 형식 모두 된다:
+//   { "version": "1.4.2", "notes": "- 바뀐 점" }                       ← 최신 버전 하나 (베타 gist와 같은 형식)
+//   { "history": [ { "version": "1.4.2", "date": "2026-12-01", "notes": "- 바뀐 점" }, ... ] }  ← 최신이 위
+function renderUpdateNotes(info, list) {
+  const entries = Array.isArray(info.history) ? info.history : [info];
+  list.innerHTML = '';
+  entries.filter(e => e && e.version).forEach(e => {
+    const item = document.createElement('div');
+    item.className = 'notes-entry';
+    const ver = document.createElement('div');
+    ver.className = 'ver';
+    ver.textContent = 'v' + e.version;
+    if (e.date) {
+      const date = document.createElement('span');
+      date.className = 'date';
+      date.textContent = e.date;
+      ver.append(date);
+    }
+    const notes = document.createElement('div');
+    notes.className = 'notes';
+    notes.textContent = e.notes || '';
+    item.append(ver, notes);
+    list.append(item);
+  });
+  return list.children.length > 0;
+}
+
+
+// 사이드바: 각 프로그램의 최신 버전 (gist 등에서 페이지를 열 때마다 읽음, 주소가 비면 '-')
+const VERSION_SOURCES = [
+  { label: 'TATA_ccHelper', url: OFFICIAL_NOTES_URL },
+  { label: 'TATA_ccFoldering', url: "https://gist.githubusercontent.com/expectorant011/1383759191e0f55e2fdfc318006a1ea5/raw/gistfile1.txt" },
+  { label: 'TATA_ccHelper-beta', url: PATCH_NOTES_URL },
+];
+(() => {
+  const mount = document.getElementById('sideVersions');
+  const updates = document.getElementById('updatesMount');
+  const title = document.createElement('div');
+  title.textContent = '최신 버전';
+  mount.append(title);
+  VERSION_SOURCES.forEach(({ label, url }) => {
+    const row = document.createElement('div');
+    const name = document.createElement('span');
+    name.textContent = label;
+    const ver = document.createElement('b');
+    ver.textContent = url ? '…' : '-';
+    row.append(name, ver);
+    mount.append(row);
+    if (!url) return;
+
+    // 업데이트 내역 화면에도 같은 내용을 프로그램별로 보여준다
+    const block = document.createElement('div');
+    block.className = 'update-notes';
+    block.innerHTML = '<div class="apply-title"></div><div class="notes-list">불러오는 중...</div>';
+    block.querySelector('.apply-title').textContent = label;
+    updates.append(block);
+
+    fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now())
+      .then(r => r.json())
+      .then(info => {
+        const v = Array.isArray(info.history) ? (info.history[0] || {}).version : info.version;
+        ver.textContent = v ? 'v' + v : '-';
+        if (!renderUpdateNotes(info, block.querySelector('.notes-list'))) block.querySelector('.notes-list').textContent = '내역이 없습니다.';
+      })
+      .catch(() => {
+        ver.textContent = '-';
+        block.querySelector('.notes-list').textContent = '불러오지 못했습니다.';
+      });
+  });
+  if (!updates.children.length) updates.innerHTML = '<p class="hint">(업데이트 내역 준비 중)</p>';
+})();
+
+// 티스토리 링크
+if (TISTORY_URL) {
+  const link = document.getElementById('tistoryLink');
+  link.href = TISTORY_URL;
+  link.hidden = false;
+  document.getElementById('tistorySep').hidden = false;
+}
+
+// BGM: 표지에서 '입장'을 누른 뒤(사용자 클릭 뒤라 소리 재생이 허용됨) 유튜브 플레이어를 띄운다
+function startBgm() {
+  const m = String(BGM_YOUTUBE).trim().match(/(?:v=|youtu\.be\/|embed\/|shorts\/)?([\w-]{11})(?:[?&#].*)?$/);
+  const win = document.getElementById('bgmWin');
+  if (!m || win.querySelector('iframe')) return;
+  const id = m[1];
+  const frame = document.createElement('iframe');
+  frame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&loop=1&playlist=' + id + '&playsinline=1' + (location.protocol.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '');
+  frame.referrerPolicy = 'strict-origin-when-cross-origin'; // 유튜브는 어느 사이트에서 재생하는지(Referer)가 없으면 '플레이어 구성 오류(153)'를 낸다
+  frame.allow = 'autoplay; encrypted-media';
+  frame.title = 'BGM';
+  win.querySelector('.bgm-player').append(frame);
+  win.hidden = false;
+}
+
+// BGM 창: 제목줄을 잡고 끌어서 옮긴다 (위치는 이 브라우저에 기억)
+(() => {
+  const win = document.getElementById('bgmWin');
+  const bar = win.querySelector('.card-title');
+  const clamp = (x, y) => [
+    Math.min(Math.max(0, x), window.innerWidth - win.offsetWidth),
+    Math.min(Math.max(0, y), window.innerHeight - bar.offsetHeight),
+  ];
+  const place = (x, y) => {
+    [x, y] = clamp(x, y);
+    win.style.left = x + 'px';
+    win.style.top = y + 'px';
+    win.style.right = 'auto';
+    win.style.bottom = 'auto';
+  };
+  // 오른쪽 아래 모서리를 끌면 크기 조절 (영상 비율 16:9는 그대로). 크기도 기억
+  const savedW = Number(store.get('bgmW'));
+  if (savedW) win.style.width = savedW + 'px';
+  new ResizeObserver(() => { if (!win.hidden && win.offsetWidth) store.set('bgmW', String(win.offsetWidth)); }).observe(win);
+  // 창이 뜰 때 위치: 기억한 곳, 없으면 오른쪽 아래 (크기를 바꿀 때 왼쪽 위가 고정되도록 left/top으로 둔다)
+  const saved = store.get('bgmPos').split(',').map(Number);
+  new MutationObserver(() => {
+    if (win.hidden) return;
+    if (saved.length === 2 && saved.every(Number.isFinite)) place(saved[0], saved[1]);
+    else place(window.innerWidth - win.offsetWidth - 16, window.innerHeight - win.offsetHeight - 16);
+  }).observe(win, { attributes: true, attributeFilter: ['hidden'] });
+  let dx = 0, dy = 0;
+  bar.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || e.target.closest('button')) return;
+    const r = win.getBoundingClientRect();
+    dx = e.clientX - r.left;
+    dy = e.clientY - r.top;
+    win.classList.add('dragging');
+    bar.setPointerCapture(e.pointerId);
+  });
+  bar.addEventListener('pointermove', e => {
+    if (win.classList.contains('dragging')) place(e.clientX - dx, e.clientY - dy);
+  });
+  const stop = () => {
+    if (!win.classList.contains('dragging')) return;
+    win.classList.remove('dragging');
+    store.set('bgmPos', parseInt(win.style.left) + ',' + parseInt(win.style.top));
+  };
+  bar.addEventListener('pointerup', stop);
+  bar.addEventListener('pointercancel', stop);
+  // 창 크기가 바뀌어 화면 밖으로 나가면 안쪽으로 당긴다
+  window.addEventListener('resize', () => { if (win.style.left) place(parseInt(win.style.left), parseInt(win.style.top)); });
+})();
+
+// 표지: 지인 암호를 맞히면 기본(분홍) 화면, '암호를 모르는 경우'를 누르면 2차 지인용(파랑) 화면
+// 표지는 매번 뜨고, 한 번 맞힌 암호는 입력칸에 미리 채워 둔다
+(() => {
+  const cover = document.getElementById('cover');
+  const form = document.getElementById('gateForm');
+  const input = form.querySelector('input');
+  const btn = form.querySelector('button');
+  const status = cover.querySelector('.cover-status');
+  input.value = store.get(GATE_KEY);
+  // 들어갈 때: 로딩 막대가 다 찬 뒤 표지가 서서히 사라진다
+  const enter = friend => {
+    document.body.classList.toggle('friend', friend);
+    document.querySelectorAll('.apply').forEach(applyMode);
+    friendWords(document.querySelector('.layout'));
+    startBgm();
+    form.style.display = 'none';
+    document.getElementById('gateAlt').style.display = 'none';
+    status.textContent = '';
+    cover.querySelector('.cover-loading').hidden = false;
+    // 막대 칸이 하나씩 생기고, 오른쪽 아래 숫자가 0→100%로 올라간다
+    const bar = cover.querySelector('.cover-bar');
+    const pct = cover.querySelector('.cover-pct');
+    const total = Math.max(1, Math.floor((bar.clientWidth - 4 + 2) / 10));
+    let n = 0;
+    const timer = setInterval(() => {
+      n++;
+      bar.append(document.createElement('i'));
+      pct.textContent = Math.round(n / total * 100) + '%';
+      if (n < total) return;
+      clearInterval(timer);
+      setTimeout(() => {
+        cover.classList.add('leaving');
+        document.body.classList.remove('covered');
+        window.scrollTo(0, 0);
+        setTimeout(() => { cover.hidden = true; }, 450);
+      }, 250);
+    }, 2000 / total);
+  };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const code = input.value.trim();
+    if (!code) return;
+    btn.disabled = true;
+    btn.textContent = '확인 중...';
+    status.textContent = '';
+    try {
+      const data = await api({ action: 'gate', code });
+      if (data.ok) {
+        store.set(GATE_KEY, code);
+        enter(false);
+      } else if (data.error === 'locked') {
+        status.textContent = '오늘은 암호 입력 시도가 너무 많아 잠겼습니다. 내일 다시 시도해 주세요.';
+      } else {
+        store.set(GATE_KEY, '');
+        input.value = '';
+        status.textContent = data.error === 'nocode' ? '아직 암호가 설정되지 않았습니다.' : '암호가 맞지 않습니다.';
+      }
+    } catch (err) {
+      status.textContent = '서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.';
+    }
+    btn.disabled = false;
+    btn.textContent = '입장';
+  });
+  document.getElementById('gateAlt').addEventListener('click', e => {
+    e.preventDefault();
+    enter(true);
+  });
+})();
+
+// 사이드바 메뉴: 주소의 #이름에 맞는 화면만 보여준다
+function showView() {
+  const name = location.hash.slice(1) || 'lookup';
+  const view = document.getElementById('view-' + name) || document.getElementById('view-lookup');
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v === view));
+  const cur = view.id.slice(5);
+  document.querySelectorAll('.side .nav-item').forEach(a => {
+    const h = a.getAttribute('href').slice(1);
+    a.classList.toggle('active', h === cur || cur.startsWith(h + '-'));
+  });
+}
+window.addEventListener('hashchange', showView);
+showView();
 </script>
 </body>
 </html>

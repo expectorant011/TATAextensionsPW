@@ -237,6 +237,8 @@
   .bgm-icon { all: unset; position: fixed; z-index: 50; width: 48px; height: 48px; cursor: var(--cur-hand); --o: var(--shadow); }
   body.friend .bgm-icon { --o: var(--frame); }
   .bgm-icon[hidden] { display: none; }
+  /* 마우스 반짝이 캔버스: 화면 전체를 덮지만 클릭은 그대로 통과 */
+  .sparkle { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 9999; }
   .bgm-icon svg { display: block; width: 100%; height: 100%; filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, 0.15)); }
   .bgm-icon:hover svg { transform: translateY(-2px); }
   .bgm-win .card-title { cursor: var(--cur-move); user-select: none; touch-action: none; }
@@ -1561,6 +1563,115 @@ function runBgm(win, src) {
   icon.addEventListener('click', () => { win.classList.remove('closed'); icon.hidden = true; });
   // 창 크기가 바뀌어 화면 밖으로 나가면 안쪽으로 당긴다
   window.addEventListener('resize', () => { if (win.style.left) place(parseInt(win.style.left), parseInt(win.style.top)); });
+})();
+
+// 마우스 반짝이: 커서를 움직이면 픽셀 조각과 반짝이 글자(✩ ⋆ ˚ ₊ ⊹ ｡)가 톡 튀었다가 떨어지며 사라진다
+// 분홍(1차) = 하트(속 빈 것 + 작은 속 찬 것), 파랑(2차) = 동그란 물방울(비눗방울 + 작은 속 찬 것), 표지 = 회색조로 하트·물방울·반짝이 섞어서
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.createElement('canvas');
+  cv.className = 'sparkle';
+  document.body.append(cv);
+  const ctx = cv.getContext('2d');
+  const cover = document.getElementById('cover');
+  const PX = 2; // 픽셀 한 칸 크기
+  // '#' = 테마 색, 'o' = 하얀 반짝 점, 'w' = 거의 투명한 흰색 (비눗방울 속)
+  const pixels = rows => rows.flatMap((r, y) => [...r].flatMap((c, x) => c === '.' ? [] : [[x, y, c]]));
+  const HEARTS = [
+    pixels(['.##.##.', '#..#..#', '#.....#', '.#...#.', '..#.#..', '...#...']), // 속 빈 하트 (테두리만)
+    pixels(['.#.#.', '#####', '.###.', '..#..']),                               // 작은 하트 (속 찬)
+  ];
+  const BUBBLES = [ // 진한 테두리 + 속은 거의 투명한 흰색 + 흰 하이라이트
+    pixels(['..###..', '.#oww#.', '#owwww#', '#wwwww#', '#wwwww#', '.#www#.', '..###..']),
+    pixels(['.###.', '#oww#', '#www#', '#www#', '.###.']),
+  ];
+  const SMALL_DROP = pixels(['.##.', 'o###', '####', '.##.']); // 작은 물방울 (속 찬)
+  // 파랑 화면 색: 형광·너무 진한 색 빼고 파랑 ~ 하늘색 ~ 흰색. 비눗방울 테두리는 진한 쪽만
+  const BLUES = ['#2f8ff5', '#5aaefe', '#86c3ff', '#b3d9ff', '#ffffff', '#3fb8ef', '#7fd4fa'];
+  const EDGES = ['#2f8ff5', '#4aa3f7', '#3fb8ef', '#2a9fd8'];
+  const GLYPHS = ['✩', '⋆', '˚', '₊', '⊹', '｡', '.', '·'];
+  let dpr = 1;
+  const fit = () => {
+    dpr = window.devicePixelRatio || 1;
+    cv.width = innerWidth * dpr;
+    cv.height = innerHeight * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  fit();
+  addEventListener('resize', fit);
+  // 지금 화면(표지/분홍/파랑)과 그 색. 테마가 바뀔 수 있으니 가끔 다시 읽기
+  let mode = 'pink', colors = [], readAt = 0;
+  const refresh = () => {
+    if (Date.now() - readAt < 500) return;
+    readAt = Date.now();
+    const onCover = cover && !cover.hidden;
+    mode = onCover ? 'cover' : document.body.classList.contains('friend') ? 'blue' : 'pink';
+    const cs = getComputedStyle(onCover ? cover : document.body);
+    colors = mode === 'blue' ? BLUES
+      : ['--title-l', '--frame', '--title-r', onCover ? '--shadow' : '--check'].map(v => cs.getPropertyValue(v).trim()).filter(Boolean);
+  };
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+  const parts = [];
+  let lastX = null, lastY = null, running = false;
+  const spawn = (x, y) => {
+    refresh();
+    if (parts.length > 90) parts.shift();
+    const r = Math.random();
+    const kind = mode === 'pink' ? (r < 0.5 ? 'heart' : 'glyph')
+      : mode === 'blue' ? (r < 0.5 ? 'drop' : 'glyph')
+      : (r < 0.3 ? 'heart' : r < 0.6 ? 'drop' : 'glyph');
+    const glyph = kind === 'glyph';
+    const life = (glyph ? 50 : 40) + Math.random() * 30;
+    parts.push({
+      x, y, life, max: life, glyph,
+      vx: (Math.random() - 0.5) * (glyph ? 1.2 : 1.6),
+      vy: glyph ? -0.3 - Math.random() * 0.8 : -0.6 - Math.random() * 1.2,
+      g: glyph ? 0.03 : 0.07, // 반짝이 글자는 가볍게 천천히
+      shape: kind === 'heart' ? pick(HEARTS) : kind === 'drop' ? (Math.random() < 0.7 ? pick(BUBBLES) : SMALL_DROP) : null,
+      ch: pick(GLYPHS), size: 10 + Math.floor(Math.random() * 6),
+      color: pick(colors) || '#ff6b89',
+    });
+    const last = parts[parts.length - 1];
+    if (mode === 'blue' && BUBBLES.includes(last.shape)) last.color = pick(EDGES);
+    if (!running) { running = true; requestAnimationFrame(tick); }
+  };
+  addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    // 너무 많이 나오지 않게: 12px 움직일 때마다 하나
+    if (lastX !== null && Math.hypot(e.clientX - lastX, e.clientY - lastY) < 12) return;
+    lastX = e.clientX; lastY = e.clientY;
+    spawn(e.clientX + 6, e.clientY + 10); // 커서 끝에서 살짝 아래
+  }, { passive: true });
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  function tick() {
+    ctx.clearRect(0, 0, innerWidth, innerHeight);
+    for (let i = parts.length - 1; i >= 0; i--) {
+      const p = parts[i];
+      p.vy += p.g;
+      p.vx *= 0.98;
+      p.x += p.vx;
+      p.y += p.vy;
+      if (--p.life <= 0 || p.y > innerHeight + 10) { parts.splice(i, 1); continue; }
+      let a = Math.min(1, p.life / (p.max * 0.4)); // 끝 무렵에 흐려짐
+      if (p.glyph && Math.random() < 0.15) a *= 0.4; // 반짝반짝
+      ctx.globalAlpha = a;
+      const ox = Math.round(p.x), oy = Math.round(p.y);
+      if (p.glyph) {
+        ctx.fillStyle = p.color;
+        ctx.font = p.size + 'px sans-serif';
+        ctx.fillText(p.ch, ox, oy);
+      } else {
+        for (const [x, y, c] of p.shape) {
+          ctx.globalAlpha = c === 'w' ? a * 0.25 : a;
+          ctx.fillStyle = c === '#' ? p.color : '#fff';
+          ctx.fillRect(ox + x * PX, oy + y * PX, PX, PX);
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+    if (parts.length) requestAnimationFrame(tick); else running = false;
+  }
 })();
 
 // 표지: 지인 암호를 맞히면 기본(분홍) 화면, '암호를 모르는 경우'를 누르면 2차 지인용(파랑) 화면

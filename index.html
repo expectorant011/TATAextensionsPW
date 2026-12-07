@@ -1574,7 +1574,7 @@ function runBgm(win, src) {
   document.body.append(cv);
   const ctx = cv.getContext('2d');
   const cover = document.getElementById('cover');
-  const PX = 2; // 픽셀 한 칸 크기
+  const PX = 1; // 픽셀 한 칸 크기
   // '#' = 테마 색, 'o' = 하얀 반짝 점, 'w' = 거의 투명한 흰색 (비눗방울 속)
   const pixels = rows => rows.flatMap((r, y) => [...r].flatMap((c, x) => c === '.' ? [] : [[x, y, c]]));
   const HEARTS = [

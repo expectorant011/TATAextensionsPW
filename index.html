@@ -248,7 +248,7 @@
   .bgm-title.scroll span { padding-left: 100%; animation: bgm-marquee 14s linear infinite; }
   @keyframes bgm-marquee { to { transform: translateX(-100%); } }
   /* 이퀄라이저: 배경 없이 막대만. 재생 중엔 막대마다 따로 움직이고(JS), 멈추면 그 자리에 멈춤 */
-  .bgm-eq { grid-area: eq; justify-self: center; width: 140px; display: flex; align-items: flex-end; gap: 2px; height: 24px; color: var(--shadow); }
+  .bgm-eq { grid-area: eq; justify-self: center; width: 180px; display: flex; align-items: flex-end; gap: 2px; height: 24px; color: var(--shadow); }
   /* 막대를 가로줄로 끊어 칸칸이 (아래에서부터 2px 칠하고 1px 비움). 색은 상단바처럼 왼쪽→오른쪽 그라데이션 */
   .bgm-eq i { flex: 1; height: var(--h); background: repeating-linear-gradient(to top, var(--c) 0 2px, transparent 2px 3px); --c: color-mix(in srgb, var(--title-l) var(--m), var(--title-r)); }
   .bgm-eq i { transition: height 0.1s linear; }
@@ -273,8 +273,8 @@
   .bgm-modes { grid-area: loop; display: flex; gap: 2px; }
   .bgm-plist { grid-area: plist; justify-self: end; }
   /* 펼친 화면: 제목은 한 줄 전체 가운데, 재생목록 버튼은 같은 줄 오른쪽 끝에 겹쳐 둔다 (양옆 여백을 같게) */
-  .bgm-win:not(.win-collapsed) .bgm-plist { grid-area: title; }
-  .bgm-win:not(.win-collapsed) .bgm-title { padding: 0 22px; }
+  .bgm-ctrl .bgm-plist { grid-area: title; }
+  .bgm-win:not(.win-collapsed) .bgm-title { padding: 0 22px; clip-path: inset(0 22px); } /* 흘러가는 글자가 양옆 여백(버튼 자리)으로 안 넘어오게 */
   .bgm-modes button { width: 24px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; }
   .bgm-ctrl .bgm-plist, .bgm-ctrl .bgm-plist:active, .bgm-ctrl .bgm-plist.on { width: auto; height: auto; padding: 2px 0 2px 4px; background: none; box-shadow: none; color: var(--text); display: flex; }
   .bgm-ctrl .bgm-plist:hover, .bgm-ctrl .bgm-plist.on { color: var(--shadow); }
@@ -306,10 +306,12 @@
   .bgm-win.win-collapsed > .bgm-ctrl {
     display: grid !important;
     grid-template-columns: 150px 1fr auto;
-    grid-template-areas: "video title plist" "video eq eq" "video vol vol" "seek seek seek" "times times times" "seg seg loop";
+    grid-template-areas: "video title title" "video eq eq" "video vol vol" "seek seek seek" "times times times" "seg seg loop";
   }
-  .bgm-win.win-collapsed .bgm-title { font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; }
-  .bgm-win.win-collapsed .bgm-eq { width: auto; justify-self: stretch; }
+  .bgm-win.win-collapsed .bgm-title { padding-right: 18px; clip-path: inset(0 18px 0 0); text-align: left; font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; }
+  .bgm-win.win-collapsed .bgm-eq { width: auto; justify-self: center; }
+  .bgm-win.win-collapsed .bgm-eq i { flex: 0 0 6.5px; } /* 막대 폭은 예전(14개로 꽉 찼을 때)과 같게 */
+  .bgm-win.win-collapsed .bgm-eq i:nth-child(-n+3), .bgm-win.win-collapsed .bgm-eq i:nth-last-child(-n+3) { display: none; } /* 최소화: 양끝 3개씩 숨김 (18개 중 12개) */
   .bgm-win.win-collapsed .bgm-vol { max-width: none; }
   .bgm-win iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; } /* 영상 비율(16:9) 그대로 → 위아래 검은 띠 없음. 356×200 */
   .apply textarea.memo { min-height: 80px; }
@@ -593,7 +595,7 @@
       <div class="bgm-player"></div>
       <div class="bgm-title"><span>NOW PLAYING...</span></div>
       <button type="button" class="bgm-plist" title="재생목록"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
-      <div class="bgm-eq"><i style="--h:35%;--m:100%"></i><i style="--h:60%;--m:96%"></i><i style="--h:80%;--m:92%"></i><i style="--h:55%;--m:87%"></i><i style="--h:90%;--m:83%"></i><i style="--h:70%;--m:79%"></i><i style="--h:45%;--m:75%"></i><i style="--h:65%;--m:70%"></i><i style="--h:85%;--m:66%"></i><i style="--h:50%;--m:62%"></i><i style="--h:40%;--m:58%"></i><i style="--h:70%;--m:53%"></i><i style="--h:55%;--m:49%"></i><i style="--h:30%;--m:45%"></i></div>
+      <div class="bgm-eq"><i style="--h:25%;--m:100%"></i><i style="--h:45%;--m:97%"></i><i style="--h:35%;--m:94%"></i><i style="--h:60%;--m:90%"></i><i style="--h:80%;--m:87%"></i><i style="--h:55%;--m:84%"></i><i style="--h:90%;--m:81%"></i><i style="--h:70%;--m:77%"></i><i style="--h:45%;--m:74%"></i><i style="--h:65%;--m:71%"></i><i style="--h:85%;--m:68%"></i><i style="--h:50%;--m:64%"></i><i style="--h:40%;--m:61%"></i><i style="--h:70%;--m:58%"></i><i style="--h:55%;--m:55%"></i><i style="--h:30%;--m:51%"></i><i style="--h:45%;--m:48%"></i><i style="--h:25%;--m:45%"></i></div>
       <div class="bgm-volrow"><span class="bgm-tag">VOL</span><div class="bgm-bar bgm-vol" title="음량"><i></i><b></b></div></div>
       <div class="bgm-bar bgm-seekbar" title="재생 위치"><i></i><b></b></div>
       <div class="bgm-times"><span class="bgm-time">00:00</span><span class="bgm-dur">00:00</span></div>
@@ -1261,7 +1263,12 @@ function runBgm(win, src) {
   const showVol = () => { setBar(vol, volume); vol.title = '음량 ' + volume; };
   // 제목이 칸보다 길 때만 흘러가게
   const titleBox = $('.bgm-title');
-  const fitTitle = () => { titleBox.classList.remove('scroll'); titleBox.classList.toggle('scroll', titleBox.querySelector('span').offsetWidth > titleBox.clientWidth); };
+  const fitTitle = () => {
+    titleBox.classList.remove('scroll');
+    const cs = getComputedStyle(titleBox);
+    const room = titleBox.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    titleBox.classList.toggle('scroll', titleBox.querySelector('span').offsetWidth > room);
+  };
   new ResizeObserver(fitTitle).observe(titleBox);
   showVol();
 

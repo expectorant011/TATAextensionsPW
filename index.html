@@ -23,6 +23,14 @@
     font-family:"Limgul12","굴림","Gulim",sans-serif;
   }
   * { box-sizing: border-box; }
+  /* 마우스 커서 (.ani 2프레임을 나눠 씀): 평소 = 한 프레임, 누를 수 있는 것 위 = 다른 프레임 + 화살표 대신 하트
+     창 옮기기 = 기본 이동 커서를 픽셀로 그려 테마 색으로 (테두리 없음)
+     표지 = 치라미(minccino.ani), 분홍(1차 지인) = 님피아(sylveon.ani), 파랑(외부인) = 물짱이(Mudkip.ani) */
+  body { --cur: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACRklEQVR42u1WLZijMBB97HeiEolEViJPjow8GRmJrEQiIysjI5ErR0ZWVq5EIpFxOcElC/3Z7d+1J+6pAIH3Mm9mmGzYmIAvUGzrDH8Rb3gx3l55+i8FPIP8rIBnkZ8U8EzyIwHPJl8IeAX5zSCiQEThEd/6cQt5V0kAgASCcy6bPwOA+b2HCGjbTXBu/4ekgvUKytuLhd3VCYkoNI0GM6MsC9TjGgDQjO6I3K7U1Xa9fUfOzNC6QV1/fvxjUNA5gZlBRKEsi4Wg+fuq5fsiMDYWzu2hc8KcKNcKY2NBVMH8EjDG4mOYRJZl8ZgkdM5lEgjiJ0PuBLpKAvkaJv+YRNAKDSqMziMXWFgTbWmsui8Jp2QSCw/rcQ2tG/T9AAAwxmJsbFqnfbVKe84hu7T0mDmRHCKe+pCsLAv0/YCukpD77mR5XjwPdLsp5BG5Vsj1FF6dE/p+WHjvnMus7bK7y1ApGZgZAwMQEjmtEvG2RVpHcmZO1aGUTL3hZgF9PwDcfd4QMpFv2qUIYyzqWkEIgbIsoHOaGtOZ8F+chAIIzMcn2bZAIbBIupSE3EFsLa5tzd9ZEbz3QSkZlJLBe5+u52ulZPDvNnjvQ+yEd/28iCh478OwMUEpGYaN+VZIJI3v6cafFHH1VBx9jTDGAtwd1Tzz1IKFEJD7DrwTUC3jUER2TRSYOfk8/zdEYudcNp28Qj2uF8k3J745J4go2RA99u/2KLRx3yW+Xz2QxK43Og84e7bEviq9myw4OXhcSPJPz4T/8XL8Bv/emfMbItw2AAAAAElFTkSuQmCC") 0 0, auto; --cur-hand: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAACSUlEQVR42u1WLZCrMBD+uKmoRCKRlZVProw8iYysRCIrkScjI5GVkZFPnqxEIiNxOUE3BUr7Wjiq3s4wk13CfF++/SEAgCZXvsmVR8+mYmvYRx+E11Ox1QiMA+849UMC77aP5OsQPdrwr/e/osA9kLXBBykYg419IvJE5FetAQadAhd/DN5B6MaIyDe5GoBxbByfQ2zzzKa4lKDyDAC+A9lDtxKy1Tdkq30GAMgAb62NOA4A7L/UhtbaSAiBoihhjEGaJji4HQCgcPYGXG/lDSl5NMsUuJDwaZqE2LmRKGNCbCT4XeEsdolcbxCVMYGBODWu0CDaQ30KKKVxbjoCaZoEVayWywgQkU/TBCo+4+B2gQgAxLRFsd/D2TbsZ4LGGBTOoq6byfw/nQI+PdzVP7gdyrJAXTcAAKU0XKHDGgCEEOinbcqiV9rRGBNAxsanZkJcO5yG7LuaVGHzSg1Uf4GMtkHuuOxy6wqNMqa7IIuLUMrMG2PQGAAiQ0zbAP51vBLhwuO+78+FRQTqugFMdQ2ILIDnxyEJnhVcuABmKTNZA23bDp6y6B5tO1/KzEuZXfec9OJRPZWKSbDxWsrMtyft27b1DEpEXtt2HgFWoMmVlzLzTa4eEpEyC6D8XVncgm/mKFHGNPCV0oCpcDiZMAP6w0cIcQFdWAt8mv4p+wqM62SV+8JlIA1kH7fe8ZhP3hUW/4y4r6tKQ32KLnhpT5bWWhtZ+41fvZBMjVxnW8Dquz3+bO9Hc1IQbj2/MWDm1sFbLqT/7R32A9dr/zBgC1KyAAAAAElFTkSuQmCC") 0 0, pointer; --cur-move: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAYAAACpF6WWAAAAYElEQVR42mNgGEjwomDGf2LVMpFiILEGM5HqQlJcTH/vkwqGqKHkRgK6PiZqxSqyfkZqJxOJCRmMKDbhM5yQHLI8E1YbKHXhaOKnOmAkJywJRQoTqbFKaSphoFk5Sg4AABm3Pj7IsjZxAAAAAElFTkSuQmCC") 10 10, move; cursor: var(--cur); }
+  body.friend { --cur: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABkUlEQVR42u2Vr5KDMBDGv3Qq+giRSGRk5cpIJDKy8mRlJY9QiUQiVyKRSB4hj3AuJ2hoM9A/9Ci9m+k3g0h2Jr9vN5tFZPtvhxvaZxuBF2qFN2v1zuxvGlgCftXAUvBRA0vCBwaWhgcG3gH/vyIiR0RujrPWz8D1lk8r7aqqEotNQiJy5sB/axRfu4pHr2k1BRRtssF+FMmBCSJyzAxmxj0T66mlr7IGsVJ9LJY5YnnuBw8v6hma0Lsfu3epAaMZ9hTqGlMHcMu/6AEicmViUSYWAJBuT/t7BalDI5cq6g5seRibZKCqKpGUsl9rHZ7mDVkGdlJhJ1W/lrr7HqmAuFcBADjaZpBNftDQW+7BXkkp4ecE1xr35sT6ZgXQ9UCZKBy5CeLnYXQGA0C0ycC1xtiLmVSBa0/w8gX4LH2lfPZc6z6JWQwAgDGpg/0a7MdKobWmf5IA0FqDPC/ErP+CPC+EMXAeEpi4AI/FXzKK26bpM/fwqdlP/hv6KnQDIJwDbY5J4NlkTOqMSR0++uijJ/UDu1azvms04hMAAAAASUVORK5CYII=") 0 0, auto; --cur-hand: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABpUlEQVR42u1WL/uCMBB+52PgIywuGheJFxeJxEWjkWhc/H0EopG4uGgkEo18BNoMPFNUFFDkV3zTuLvn7r1/GwAAkzXeZI1HB32yb2DVDRLOfbKvEbgXLJH1SwJLY5WZiL0yGNLPUoFnQb4d/KYF98GWCN6LsUNIRJ6IPh7Yt7IkIq9iCwCwRwXnHFtsC4jI670dtPm3NSQib60dTWI11bmIzGDGh+N4n+t3Su9MiY2UF107D8qLyIAyOf8MPOs7V0CQq9ji1GQAgNrORCCsmt5bpHFHnklw9WivYgtnyl7dZAJE5IukRpHUrXN167VLqItQhY8JOOdYUvDL930LAqHaAlsuseXX3k9pwXqoAmHoQmYiMthICRXbS/CALZew4G0LjjPchGG9iqRGtxoBIjL4UxoAHvRjb0c2dgte6UOlkoJDRAanJhtNYNQaOueYEK1zIa6ZCsGhYotdKbEr27Z074fZHyOtU7/h+aBdVWvk+YEt/hZUtV7un7Aqy5uA4Twl+0lvAQDk+YFpjXYg+fU6BoAqx6TAs0Hr1Gudevzwww9v4gz2qL6QNGjUdAAAAABJRU5ErkJggg==") 0 0, pointer; --cur-move: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABUAAAAVCAYAAACpF6WWAAAAX0lEQVR42mNgGEjQUfHjP7FqmUgxkFiDmUh1ISkupr/3SQVD1FByIwFdHxO1YhVZPyO1k0lFBwcjik34DCckhyzPhNUGSl04mvipDhjJCUtCkcJEaqxSmkoYaFaOkgMADU0+pk8d77MAAAAASUVORK5CYII=") 10 10, move; }
+  #cover { --cur: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABuklEQVR42u2WPXaCQBSFLzkuIKWWLCEl5WBHaQfp0BUYu7HDKbMELckOqIQpKVkCbVbhpIiPMyjyIwRT+M6xgPF4v3fnzhuN3e5Doaa2208Df1gveHC9PLL7WoAxxG8CjCVeCTCm+BXA2OIAMGkSZ4wVx1RKOS4gY0ydTqfio8MM7kCbiuMYq9W7Ohy+jDpo/bmXa+RAEKwLF3zfVbR2KcYYU8fjsZNrjZMwSRIs8gxCbAAAnrcEY0xxzmGa05I45xy2bQ8/imevXgEThvvSWhCsFYkDgBCbArZ3Bs77p2z7DZblIE0jAADnHGkawfOWZ7AMAJCmERZ5VsAO5oBlORBCwLIceN4SYbiHZTnFOgHRO3JMCNEYQqNtGGl/mzrTQYQQMM0p6k5Np+t4Pp9fvdNDdykex/Gw/wf01FdB0Va1FW8NIKU0wnBfhI7CeAlFe14F2isDVL7vKtOclQJIQEmSQUpp+L6rCJSObF0GJvdMSPrhPP8uOWGartK/QyAAbo7vzgC/3UclFyh8uqjuQp0DnS8Kugt0EcoEQenTsk78LoAqGBpOXTrvlYGK7pT2rNp0/qxnPevf1A+lSAHVkYlkeQAAAABJRU5ErkJggg==") 0 0, auto; --cur-hand: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABzElEQVR42u1WMXLCMBBcZ3hASij9BEq1R+eSUq2eAJ0orTI/wGVcpqRDrUs/wWXyi0uDNLJsY3AMk4KdYcYjGe3u3UoyACDPd5znO0aAvrFH4C0kcc99Yw8TEA88w/VVAc/G2+HwkVx7YWx+lgoMkTyaHACSof47ciLyY9bahwtqiSAiDhGKeQpiAczMSkke+0/4m0VAnu86AvoIiIjP5/NdVRvdhtZabJsaxuwBAFIqEBFrrZGmyxa51hpENP85sHqXXkxZFp3MOHIAMGbvxd6CxYj7BAATrSFEhqo6AQC01qiqE6RUl/dqAEBVnbBtai92tgoIkcEYAyEySKlQlgWEyPy8E+TGXMWMMX7rDoV3cUMGEgC+v9Za7zwWCQBf6RpCpK05pSQfj58AwEVRJpPvgs1m07dT/HNYhdD9bJdRmPo+Ua5Vcekv7jGpBa4NabpkV/rQaSjqVteDd8EYlJKcpqtWAJ0ga+sOuVLSi3bbN87AYsoJ6RZrmp9We5SSPmQxeRDcVhDvvt3ChePwhYdU304py6JTgWQKeZiBcPG4PfGpGZNPrkDs0p2QTfPdcd/n+k8ZiBZjRxgR8TXXs0MpOfqd8MILL/xb/AKKSkYHXn4zhwAAAABJRU5ErkJggg==") 0 0, pointer; cursor: var(--cur); }
+  a, button, label, select, summary, [role="button"], input[type="checkbox"], input[type="radio"], input[type="submit"], input[type="button"], .nav-item { cursor: var(--cur-hand); }
+  input:not([type]), input[type="text"], input[type="password"], input[type="search"], input[type="email"], textarea { cursor: text; }
   body { margin: 0; background: var(--bg); color: var(--text); font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; -webkit-font-smoothing: none; }
   ::-webkit-scrollbar { width: 16px; height: 16px; }
   ::-webkit-scrollbar-track { background: var(--scroll-track); }
@@ -140,7 +148,7 @@
   }
   .card-title .win-btns { display: flex; gap: 2px; margin-left: auto; flex-shrink: 0; }
   .card-title .win-btn {
-    width: 16px; height: 14px; padding: 0; border: none; cursor: pointer;
+    width: 16px; height: 14px; padding: 0; border: none; cursor: var(--cur-hand);
     background: var(--surface); color: var(--text);
     box-shadow: var(--border-r), var(--border-ri);
     font-size: 8px; line-height: 1; display: flex; align-items: center; justify-content: center;
@@ -160,7 +168,7 @@
   button.primary, button.ghost {
     border: none; background: var(--surface); color: var(--text);
     box-shadow: var(--border-r), var(--border-ri);
-    cursor: pointer; font-family: inherit; font-weight: 700; flex-shrink: 0;
+    cursor: var(--cur-hand); font-family: inherit; font-weight: 700; flex-shrink: 0;
   }
   button.primary { padding: 7px 16px; font-size: 13px; font-family: "Limgul13", "굴림", "Gulim", sans-serif; }
   button.ghost { padding: 4px 10px; font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; }
@@ -193,7 +201,7 @@
   .beta-guide ul { padding-left: 18px; }
   .beta-guide code { font-size: 11px; font-family: "LimgulMono11", Consolas, monospace; }
   .beta-guide a { color: var(--shadow); word-break: break-all; }
-  .beta-agree { display: flex; align-items: flex-start; gap: 6px; margin-top: 10px; cursor: pointer; }
+  .beta-agree { display: flex; align-items: flex-start; gap: 6px; margin-top: 10px; cursor: var(--cur-hand); }
   .beta-agree.locked { color: var(--text-dim); cursor: not-allowed; }
   .beta-agree input { accent-color: var(--check); margin-top: 2px; }
   .beta-ok .actions { display: flex; justify-content: flex-end; margin-top: 8px; }
@@ -223,10 +231,86 @@
   /* 2차 지인 화면: 추천인 칸이 닉네임 위로 */
   body.friend .ref-wrap { margin: 0 0 8px; }
   /* 유튜브 BGM 창 (유튜브 규정상 플레이어는 200×200 이상, 숨기지 않음) */
-  .bgm-win { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: 384px; min-width: 160px; max-width: min(680px, calc(100vw - 32px)); margin: 0; resize: horizontal; overflow: hidden; }
+  .bgm-win { position: fixed; right: 16px; bottom: 16px; z-index: 50; width: 320px; max-width: min(680px, calc(100vw - 32px)); margin: 0; min-width: 320px !important; resize: horizontal; overflow: hidden; }
   .bgm-win[hidden] { display: none; }
-  .bgm-win .card-title { cursor: move; user-select: none; touch-action: none; }
+  .bgm-win .card-title { cursor: var(--cur-move); user-select: none; touch-action: none; }
   .bgm-win.dragging iframe { pointer-events: none; }
+  /* 레트로 뮤직 플레이어. 펼치면 영상 아래에, 최소화하면 영상은 왼쪽에 작게 */
+  .bgm-ctrl {
+    display: grid; gap: 6px 4px; align-items: center; margin-top: 8px;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "video video video" "title title title" "eq eq eq" "seek seek seek" "times times times" "seg vol loop";
+  }
+  .bgm-player { grid-area: video; min-width: 0; }
+  .bgm-title { grid-area: title; min-width: 0; overflow: hidden; white-space: nowrap; text-align: center; font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; }
+  .bgm-title span { display: inline-block; }
+  .bgm-title.scroll { text-align: left; }
+  .bgm-title.scroll span { padding-left: 100%; animation: bgm-marquee 14s linear infinite; }
+  @keyframes bgm-marquee { to { transform: translateX(-100%); } }
+  /* 이퀄라이저: 배경 없이 막대만. 재생 중엔 막대마다 따로 움직이고(JS), 멈추면 그 자리에 멈춤 */
+  .bgm-eq { grid-area: eq; justify-self: center; width: 140px; display: flex; align-items: flex-end; gap: 2px; height: 24px; color: var(--shadow); }
+  /* 막대를 가로줄로 끊어 칸칸이 (아래에서부터 2px 칠하고 1px 비움). 색은 상단바처럼 왼쪽→오른쪽 그라데이션 */
+  .bgm-eq i { flex: 1; height: var(--h); background: repeating-linear-gradient(to top, var(--c) 0 2px, transparent 2px 3px); --c: color-mix(in srgb, var(--title-l) var(--m), var(--title-r)); }
+  .bgm-eq i { transition: height 0.1s linear; }
+  .bgm-volrow { grid-area: vol; display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden; padding: 4px 0; }
+  .bgm-tag { font-size: 11px; font-family: "LimgulMono11", Consolas, monospace; background: var(--field-bg); color: var(--text); padding: 1px 4px; box-shadow: var(--border-s), var(--border-si); }
+  /* 슬라이더: 사이트 입력칸 색의 홈 + 채워진 부분 + 손잡이 */
+  .bgm-bar { position: relative; height: 8px; background: var(--field-bg); box-shadow: var(--border-s), var(--border-si); cursor: var(--cur-hand); touch-action: none; }
+  .bgm-bar i { display: block; height: 100%; width: 0; background: var(--check); }
+  .bgm-bar b { position: absolute; top: 50%; left: 0; width: 22px; height: 14px; transform: translate(-50%, -50%); background: var(--face); box-shadow: var(--border-r), var(--border-ri); }
+  .bgm-bar b::after { content: ''; position: absolute; left: 7px; right: 7px; top: 4px; bottom: 4px; border-left: 1px solid var(--text); border-right: 1px solid var(--text); background: linear-gradient(var(--text), var(--text)) center / 1px 100% no-repeat; }
+  .bgm-vol { flex: 1; min-width: 24px; max-width: 90px; margin: 0 7px; }
+  .bgm-vol b { width: 14px; } /* 음량 손잡이는 작게 → 막대를 더 길게 */
+  .bgm-vol b::after { left: 3px; right: 3px; }
+  .bgm-seekbar { grid-area: seek; height: 10px; margin: 2px 8px 0; }
+  .bgm-seekbar b { height: 16px; }
+  .bgm-times { grid-area: times; display: flex; justify-content: space-between; margin-top: -2px; font-size: 11px; font-family: "LimgulMono11", Consolas, monospace; }
+  .bgm-seg { grid-area: seg; justify-self: start; display: flex; }
+  .bgm-ctrl button { background: var(--face); color: var(--text); border: 0; box-shadow: var(--border-r), var(--border-ri); cursor: var(--cur-hand); }
+  .bgm-ctrl button:active, .bgm-ctrl button.on { box-shadow: var(--border-s), var(--border-si); background: var(--surface); }
+  .bgm-seg button { width: 24px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; }
+  .bgm-seg svg { width: 11px; height: 11px; fill: currentColor; }
+  .bgm-modes { grid-area: loop; display: flex; gap: 2px; }
+  .bgm-plist { grid-area: plist; justify-self: end; }
+  /* 펼친 화면: 제목은 한 줄 전체 가운데, 재생목록 버튼은 같은 줄 오른쪽 끝에 겹쳐 둔다 (양옆 여백을 같게) */
+  .bgm-win:not(.win-collapsed) .bgm-plist { grid-area: title; }
+  .bgm-win:not(.win-collapsed) .bgm-title { padding: 0 22px; }
+  .bgm-modes button { width: 24px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; }
+  .bgm-ctrl .bgm-plist, .bgm-ctrl .bgm-plist:active, .bgm-ctrl .bgm-plist.on { width: auto; height: auto; padding: 2px 0 2px 4px; background: none; box-shadow: none; color: var(--text); display: flex; }
+  .bgm-ctrl .bgm-plist:hover, .bgm-ctrl .bgm-plist.on { color: var(--shadow); }
+  .bgm-loop .one { display: none; }
+  .bgm-loop.one .one { display: inline; }
+  .bgm-modes svg, .bgm-plist svg { width: 12px; height: 12px; fill: currentColor; }
+  .bgm-modes button:not(.on) { color: var(--dot); }
+  /* 재생목록: 순서 · 곡 제목(아래 작게 가수) · 길이, 위에 검색 */
+  .bgm-list { margin-top: 8px; padding: 4px; background: var(--field-bg); box-shadow: var(--border-s), var(--border-si); }
+  .bgm-list[hidden] { display: none; }
+  .bgm-win.win-collapsed > .bgm-list:not([hidden]) { display: block !important; }
+  .bgm-list-head { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+  .bgm-search { flex: 1; min-width: 0; padding: 2px 4px; border: 0; background: var(--face); color: var(--text); box-shadow: var(--border-s), var(--border-si); font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; }
+  .bgm-count { font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; color: var(--text-dim); }
+  .bgm-songs { list-style: none; margin: 0; padding: 0; max-height: 200px; overflow-y: auto; }
+  .bgm-songs li { display: flex; align-items: center; gap: 6px; padding: 3px 4px; cursor: var(--cur-hand); }
+  .bgm-songs li[hidden] { display: none; }
+  .bgm-songs li:hover { background: var(--surface); }
+  .bgm-songs li.now { background: var(--title-l); color: var(--title-text); }
+  .bgm-songs .no, .bgm-songs .len { flex: none; font-size: 11px; font-family: "LimgulMono11", Consolas, monospace; }
+  .bgm-songs .no { width: 18px; text-align: right; }
+  .bgm-songs .th { flex: none; width: 48px; height: 27px; object-fit: cover; display: block; box-shadow: var(--border-s), var(--border-si); }
+  .bgm-songs .nm { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .bgm-songs b, .bgm-songs small { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .bgm-songs b { font-weight: normal; font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; }
+  .bgm-songs small { font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; opacity: 0.75; }
+  /* 최소화: 영상 작게 왼쪽 + 오른쪽에 제목(상자)·이퀄라이저·음량 */
+  .bgm-win.win-collapsed { width: 300px !important; min-width: 0 !important; resize: none; padding-bottom: 8px; }
+  .bgm-win.win-collapsed > .bgm-ctrl {
+    display: grid !important;
+    grid-template-columns: 150px 1fr auto;
+    grid-template-areas: "video title plist" "video eq eq" "video vol vol" "seek seek seek" "times times times" "seg seg loop";
+  }
+  .bgm-win.win-collapsed .bgm-title { font-size: 11px; font-family: "Limgul11", "굴림", "Gulim", sans-serif; }
+  .bgm-win.win-collapsed .bgm-eq { width: auto; justify-self: stretch; }
+  .bgm-win.win-collapsed .bgm-vol { max-width: none; }
   .bgm-win iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; } /* 영상 비율(16:9) 그대로 → 위아래 검은 띠 없음. 356×200 */
   .apply textarea.memo { min-height: 80px; }
   .ref-wrap .ref-hint { margin-bottom: 6px; }
@@ -245,6 +329,8 @@
   .usage-intro { margin-bottom: 12px; }
   .usage-intro p { margin: 0 0 8px; }
   .usage-intro a { color: var(--shadow); }
+  .usage-intro ul { margin: 0 0 8px; padding-left: 18px; }
+  .usage-intro li { margin-bottom: 6px; }
   .update-notes { margin-top: 14px; }
   #updatesMount .update-notes:first-child { margin-top: 0; }
   .notes-list {
@@ -419,8 +505,20 @@
   <section class="view" id="view-usage-helper">
   <div class="card">
     <div class="card-title"><span class="card-title-text">TATA_ccHelper</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
-    <div class="usage">
-      <p>(사용법 준비 중)</p>
+    <div class="usage usage-intro">
+      <p>코코도우미의 대부분의 동작은 좌클릭/우클릭/드래그 로 이루어집니다. 사용법은 아직 작성 중입니다...</p>
+      <p>아직 적지 않은 것을 대충...</p>
+      <ul>
+        <li><b>채팅도우미</b>: 토글버튼 우클릭→채팅 멀티뷰 선택<br />코코포리아 채팅 탭을 한번에 여러 개 표시하고, 각각에 개별 저널로 메시지 전송 가능한 기능입니다.</li>
+        <li><b>메모장</b>: 토글버튼 우클릭→메모장 선택<br />핸드아웃 등의 정리를 편하게 할 수 있는 메모장이 매인 패널에 추가됩니다. 포스트잇도 띄울 수 있어요!</li>
+        <li>토글 버튼을 우클릭하면 다양한 기능들을 확인할 수 있어요! 예를 들어... '알림 설정'에 진입하시면 roll20처럼 뽁소리를 들으실 수 있고, 메시지도 크롬 시스템 알림으로 띄울 수 있습니다.</li>
+        <li>테마 설정에 들어가면 프로그램의 테마를 바꾸거나 폰트를 바꿀 수 있는데 코코포리아 폰트를 바꾸면 귀여워요... 추천드립니다.</li>
+      </ul>
+    </div>
+    <div class="usage usage-imgs">
+        <a href="helper-usage/01.webp" target="_blank" rel="noopener"><img src="helper-usage/01.webp" alt="코코도우미 사용법 1" loading="lazy" /></a>
+        <a href="helper-usage/02.webp" target="_blank" rel="noopener"><img src="helper-usage/02.webp" alt="코코도우미 사용법 2" loading="lazy" /></a>
+        <a href="helper-usage/03.webp" target="_blank" rel="noopener"><img src="helper-usage/03.webp" alt="코코도우미 사용법 3" loading="lazy" /></a>
     </div>
   </div>
   </section>
@@ -481,14 +579,31 @@
   <div class="card">
     <div class="card-title"><span class="card-title-text">이용 안내 · 라이선스</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
     <div class="notice-body">
-      <!-- 이용 안내 · 라이선스 내용을 여기에 적으세요 -->
+      <p>안녕하세요 해다미입니당 ^ㅁ^<br />사이트 공사 중이라 아직 확프 다운로드 말고는 별게 없어요...</p>
+      <p>확장프로그램들의 경우<br />1. 관리자의 1차 지인<br />2. 관리자와 같탁 경험 있음<br />--&gt; 에 대해서 화이트리스트 권한을 드리고 있어욤</p>
+      <p>고민 끝에 2차 공유를 허가하기로 했습니다!<br />해당 사이트 링크를 공유 대상자에게 1:1 전달하시고, '암호를 모르는 경우'를 클릭해 '화이트리스트 신청'을 부탁해주시면 2차 분들도 제가 확인 후 승인해드립니다.</p>
+      <p>링크를 트윗 등으로 노출시키는 일이 없도록 각별히 주의 부탁드립니다! (소규모 채팅방, 짓시 디코 등 전달 이런건 ㄱㅊ아요^_^)</p>
     </div>
   </div>
   </section>
   </main>
   <div class="card bgm-win" id="bgmWin" hidden>
-    <div class="card-title"><span class="card-title-text">NOW PLAYING...</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button></span></div>
-    <div class="bgm-player"></div>
+    <div class="card-title"><span class="card-title-text">NOW PLAYING...</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-x" tabindex="-1" aria-hidden="true">✕</button></span></div>
+    <div class="bgm-ctrl">
+      <div class="bgm-player"></div>
+      <div class="bgm-title"><span>NOW PLAYING...</span></div>
+      <button type="button" class="bgm-plist" title="재생목록"><svg viewBox="0 0 16 16"><path d="M2 3h12v2H2zM2 7h12v2H2zM2 11h12v2H2z"/></svg></button>
+      <div class="bgm-eq"><i style="--h:35%;--m:100%"></i><i style="--h:60%;--m:96%"></i><i style="--h:80%;--m:92%"></i><i style="--h:55%;--m:87%"></i><i style="--h:90%;--m:83%"></i><i style="--h:70%;--m:79%"></i><i style="--h:45%;--m:75%"></i><i style="--h:65%;--m:70%"></i><i style="--h:85%;--m:66%"></i><i style="--h:50%;--m:62%"></i><i style="--h:40%;--m:58%"></i><i style="--h:70%;--m:53%"></i><i style="--h:55%;--m:49%"></i><i style="--h:30%;--m:45%"></i></div>
+      <div class="bgm-volrow"><span class="bgm-tag">VOL</span><div class="bgm-bar bgm-vol" title="음량"><i></i><b></b></div></div>
+      <div class="bgm-bar bgm-seekbar" title="재생 위치"><i></i><b></b></div>
+      <div class="bgm-times"><span class="bgm-time">00:00</span><span class="bgm-dur">00:00</span></div>
+      <span class="bgm-seg"><button type="button" class="bgm-prev" title="처음으로"><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button><button type="button" class="bgm-play" title="재생"><svg viewBox="0 0 16 16"><path d="M5 3v10l8-5z"/></svg></button><button type="button" class="bgm-stop" title="정지"><svg viewBox="0 0 16 16"><path d="M4 4h8v8H4z"/></svg></button><button type="button" class="bgm-pause" title="멈춤"><svg viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button><button type="button" class="bgm-next" title="끝으로"><svg viewBox="0 0 16 16"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button></span>
+      <span class="bgm-modes"><button type="button" class="bgm-shuffle" title="셔플"><svg viewBox="0 0 16 16"><path d="M1 4h3.5l6 7H12V9.5l3 2.5-3 2.5V13h-2.5l-6-7H1zM1 12h2.5l1.7-2 1.2 1.4L4.5 14H1zM8.6 6.6 10.5 4H12V1.5l3 2.5-3 2.5V6h-.5l-1.7 2z"/></svg></button><button type="button" class="bgm-loop" title="반복: 끔"><svg viewBox="0 0 16 16"><path d="M13 8.5A5 5 0 1 1 11.2 4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 1.5h5v5z"/><text class="one" x="7.6" y="11.6" font-size="7.5" font-weight="bold" text-anchor="middle" fill="currentColor">1</text></svg></button></span>
+    </div>
+    <div class="bgm-list" hidden>
+      <div class="bgm-list-head"><input type="search" class="bgm-search" placeholder="검색" autocomplete="off" /><span class="bgm-count"></span></div>
+      <ol class="bgm-songs"></ol>
+    </div>
   </div>
 </div>
 
@@ -528,6 +643,8 @@ const OFFICIAL_NOTES_URL = "https://gist.githubusercontent.com/expectorant011/27
 const TISTORY_URL = "";
 // 패치노트: 확장 프로그램 업데이트 확인용 gist의 version, notes를 보여준다 (url은 쓰지 않음)
 // BGM 유튜브 영상 (주소 전체 또는 영상 ID). 비워 두면 BGM 창을 띄우지 않음. 표지에서 들어갈 때 재생 시작
+// BGM 곡 목록 gist의 Raw 주소. 비워 두거나 못 읽으면 아래 BGM_YOUTUBE를 튼다 (적는 법은 parseBgm 위 설명)
+const BGM_GIST_URL = "https://gist.githubusercontent.com/expectorant011/5226cd9c622a626c68984d52f0a557a4/raw";
 const BGM_YOUTUBE = "https://www.youtube.com/watch?v=NCa2AIrgv1s";
 const PATCH_NOTES_URL = "https://gist.githubusercontent.com/expectorant011/b08fa435df3af9ce8fff1abad1dd9658/raw/TATACChelper-beta.json";
 // ==========================================================
@@ -679,19 +796,8 @@ function buildApplyBox(id, action) {
   return box;
 }
 
-// 2차 지인(파랑) 화면에서는 '해담이'를 '관리자'로 바꿔 보여준다 (글자·placeholder 모두)
-function friendWords(root) {
-  if (!isFriend()) return;
-  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
-    if (n.nodeValue.includes('해담이')) n.nodeValue = n.nodeValue.replaceAll('해담이', '관리자');
-  }
-  root.querySelectorAll('[placeholder*="해담이"]').forEach(el => { el.placeholder = el.placeholder.replaceAll('해담이', '관리자'); });
-}
-
 // 분홍(지인) / 파랑(2차 지인) 화면에 맞게: 파랑은 2차 지인용 안내문 + 추천인 칸을 닉네임 위로
 function applyMode(box) {
-  friendWords(box);
   const t = APPLY_TEXT[box.dataset.action];
   const ref = box.querySelector('.ref-wrap');
   if (!t || !ref) return;
@@ -1069,19 +1175,276 @@ if (TISTORY_URL) {
   document.getElementById('tistorySep').hidden = false;
 }
 
+// BGM 곡 목록: gist(BGM_GIST_URL)를 먼저 읽고, 없거나 못 읽으면 BGM_YOUTUBE. 페이지를 열 때 미리 받아 둔다
+const bgmSource = (BGM_GIST_URL
+  ? fetch(BGM_GIST_URL + (BGM_GIST_URL.includes('?') ? '&' : '?') + 't=' + Date.now()).then(r => (r.ok ? r.text() : '')).catch(() => '')
+  : Promise.resolve('')).then(t => t.trim() || BGM_YOUTUBE);
+
+// 한 줄에 하나: 유튜브 주소 | 곡 제목 | 가수 | 길이(3:32). 제목·가수·길이는 비워 두면 유튜브에서 가져온다. # 으로 시작하면 무시
+// 주소에 list= 가 있으면 그 재생목록을 틀고(순서도 유튜브 재생목록), 다른 줄들은 곡 이름 고치기용으로만 쓴다
+function parseBgm(text) {
+  const out = { list: '', listStart: '', songs: [], meta: {} };
+  String(text).split(/\r?\n/).forEach(line => {
+    const t = line.trim();
+    if (!t || t.startsWith('#')) return;
+    const [url, title = '', artist = '', dur = ''] = t.split('|').map(s => s.trim());
+    const lm = url.match(/[?&]list=([\w-]+)/);
+    const vm = url.match(/(?:[?&]v=|youtu\.be\/|embed\/|shorts\/|^)([\w-]{11})(?=$|[?&#/])/);
+    if (lm && !out.list) { out.list = lm[1]; if (vm) out.listStart = vm[1]; }
+    if (!vm) return;
+    if (!lm) out.songs.push(vm[1]);
+    const m = out.meta[vm[1]] || (out.meta[vm[1]] = {});
+    if (title) m.title = title;
+    if (artist) m.artist = artist;
+    if (dur) m.dur = dur;
+  });
+  return out;
+}
+
 // BGM: 표지에서 '입장'을 누른 뒤(사용자 클릭 뒤라 소리 재생이 허용됨) 유튜브 플레이어를 띄운다
 function startBgm() {
-  const m = String(BGM_YOUTUBE).trim().match(/(?:v=|youtu\.be\/|embed\/|shorts\/)?([\w-]{11})(?:[?&#].*)?$/);
   const win = document.getElementById('bgmWin');
-  if (!m || win.querySelector('iframe')) return;
-  const id = m[1];
+  if (win.dataset.started) return;
+  win.dataset.started = '1';
+  bgmSource.then(text => runBgm(win, parseBgm(text)));
+}
+
+function runBgm(win, src) {
+  if (!src.list && !src.songs.length) return;
+  const q = new URLSearchParams({ autoplay: 1, playsinline: 1, enablejsapi: 1 });
+  let path;
+  if (src.list) {
+    path = src.listStart || 'videoseries';
+    q.set('list', src.list);
+    q.set('listType', 'playlist');
+  } else {
+    path = src.songs[0];
+    if (src.songs.length > 1) q.set('playlist', src.songs.slice(1).join(','));
+  }
+  if (location.protocol.startsWith('http')) q.set('origin', location.origin);
   const frame = document.createElement('iframe');
-  frame.src = 'https://www.youtube.com/embed/' + id + '?autoplay=1&loop=1&playlist=' + id + '&playsinline=1' + (location.protocol.startsWith('http') ? '&origin=' + encodeURIComponent(location.origin) : '');
+  frame.src = 'https://www.youtube.com/embed/' + path + '?' + q;
   frame.referrerPolicy = 'strict-origin-when-cross-origin'; // 유튜브는 어느 사이트에서 재생하는지(Referer)가 없으면 '플레이어 구성 오류(153)'를 낸다
   frame.allow = 'autoplay; encrypted-media';
   frame.title = 'BGM';
   win.querySelector('.bgm-player').append(frame);
   win.hidden = false;
+
+  // 레트로 플레이어 조작. 유튜브 IFrame API로 조작
+  const $ = sel => win.querySelector(sel);
+  const loopBtn = $('.bgm-loop');
+  const shuffleBtn = $('.bgm-shuffle');
+  const seek = $('.bgm-seekbar');
+  const vol = $('.bgm-vol');
+  let player = null;
+  // 반복: 'off' 끔 / 'all' 전체 반복 / 'one' 한 곡 반복. 기본은 전체 반복
+  let repeat = { 0: 'off', 1: 'all' }[store.get('bgmRepeat')] || store.get('bgmRepeat') || 'all';
+  if (!['off', 'all', 'one'].includes(repeat)) repeat = 'all';
+  let shuffle = store.get('bgmShuffle') === '1';
+  let volume = Number(store.get('bgmVol') || 100);
+  let seeking = false;
+  const showRepeat = () => {
+    loopBtn.classList.toggle('on', repeat !== 'off');
+    loopBtn.classList.toggle('one', repeat === 'one');
+    loopBtn.title = { off: '반복: 끔', all: '반복: 전체', one: '반복: 한 곡' }[repeat];
+  };
+  showRepeat();
+  shuffleBtn.classList.toggle('on', shuffle);
+  const fmt = t => String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+  const ok = () => player && player.getDuration;
+  const setBar = (el, pct) => { el.querySelector('i').style.width = pct + '%'; el.querySelector('b').style.left = pct + '%'; };
+  const showTime = (cur, dur) => {
+    setBar(seek, dur ? Math.min(100, cur / dur * 100) : 0);
+    $('.bgm-time').textContent = fmt(cur);
+    $('.bgm-dur').textContent = fmt(dur);
+  };
+  const showVol = () => { setBar(vol, volume); vol.title = '음량 ' + volume; };
+  // 제목이 칸보다 길 때만 흘러가게
+  const titleBox = $('.bgm-title');
+  const fitTitle = () => { titleBox.classList.remove('scroll'); titleBox.classList.toggle('scroll', titleBox.querySelector('span').offsetWidth > titleBox.clientWidth); };
+  new ResizeObserver(fitTitle).observe(titleBox);
+  showVol();
+
+  // ----- 곡 정보: gist에 적은 제목·가수·길이 > 유튜브(oEmbed) 제목·채널명 > 한 번 재생하며 알아낸 길이 -----
+  const info = {};
+  let durCache = {};
+  try { durCache = JSON.parse(store.get('bgmDur') || '{}'); } catch (e) {}
+  const parseDur = s => { const m = String(s || '').match(/^(\d+):(\d{1,2})$/); return m ? Number(m[1]) * 60 + Number(m[2]) : 0; };
+  const songInfo = id => {
+    const o = src.meta[id] || {};
+    const f = info[id] || {};
+    return { title: o.title || f.title || '', artist: o.artist || f.artist || '', dur: parseDur(o.dur) || durCache[id] || 0 };
+  };
+  let ids = [], idx = 0, curId = '';
+  const listBox = $('.bgm-list');
+  const listEl = $('.bgm-songs');
+  const searchEl = $('.bgm-search');
+  const renderList = () => {
+    const word = searchEl.value.trim().toLowerCase();
+    listEl.replaceChildren(...ids.map((id, i) => {
+      const s = songInfo(id);
+      const li = document.createElement('li');
+      if (i === idx) li.className = 'now';
+      const no = document.createElement('span');
+      no.className = 'no';
+      no.textContent = i === idx ? '▶' : String(i + 1);
+      const nm = document.createElement('span');
+      nm.className = 'nm';
+      const b = document.createElement('b');
+      b.textContent = s.title || '(불러오는 중)';
+      const small = document.createElement('small');
+      small.textContent = s.artist;
+      nm.append(b, small);
+      const len = document.createElement('span');
+      len.className = 'len';
+      len.textContent = s.dur ? fmt(s.dur) : '--:--';
+      const thumb = document.createElement('img');
+      thumb.className = 'th';
+      thumb.src = 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg'; // 유튜브 썸네일 (16:9 그대로)
+      thumb.alt = '';
+      thumb.loading = 'lazy';
+      li.append(no, thumb, nm, len);
+      li.hidden = !!word && !(s.title + ' ' + s.artist).toLowerCase().includes(word);
+      li.addEventListener('click', () => playAt(i));
+      return li;
+    }));
+    $('.bgm-count').textContent = ids.length + '곡';
+  };
+  const showTitle = () => {
+    const o = src.meta[curId] || {};
+    const t = o.title || (ok() && player.getVideoData && player.getVideoData().title) || songInfo(curId).title;
+    if (t) { $('.bgm-title span').textContent = '♪ ' + t; fitTitle(); }
+  };
+  const fetchInfo = id => {
+    if (info[id]) return;
+    info[id] = {};
+    fetch('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id))
+      .then(r => (r.ok ? r.json() : {}))
+      .then(d => { info[id] = { title: d.title || '', artist: d.author_name || '' }; renderList(); })
+      .catch(() => {});
+  };
+  // 플레이어에서 지금 곡·재생목록을 읽어 와 목록과 제목을 맞춘다
+  const sync = () => {
+    if (!ok()) return;
+    const vd = (player.getVideoData && player.getVideoData()) || {};
+    curId = vd.video_id || curId;
+    const pl = player.getPlaylist && player.getPlaylist();
+    const next = pl && pl.length ? pl : (curId ? [curId] : []);
+    idx = pl && pl.length ? Math.max(0, player.getPlaylistIndex()) : 0;
+    if (next.join() !== ids.join()) { ids = next.slice(); ids.forEach(fetchInfo); }
+    const d = Math.round(player.getDuration() || 0);
+    if (curId && d && durCache[curId] !== d) { durCache[curId] = d; store.set('bgmDur', JSON.stringify(durCache)); }
+    renderList();
+    showTitle();
+  };
+  const many = () => ids.length > 1;
+  const playAt = i => {
+    if (!ok()) return;
+    if (many()) player.playVideoAt(i); else { player.seekTo(0, true); player.playVideo(); }
+  };
+
+  $('.bgm-plist').addEventListener('click', () => {
+    listBox.hidden = !listBox.hidden;
+    $('.bgm-plist').classList.toggle('on', !listBox.hidden);
+  });
+  searchEl.addEventListener('input', renderList);
+
+  $('.bgm-play').addEventListener('click', () => ok() && player.playVideo());
+  $('.bgm-pause').addEventListener('click', () => ok() && player.pauseVideo());
+  $('.bgm-stop').addEventListener('click', () => { if (ok()) { player.pauseVideo(); player.seekTo(0, true); showTime(0, player.getDuration()); } });
+  // 이전: 곡 앞부분(3초 안)이면 이전 곡, 아니면 이 곡 처음으로. 곡이 하나면 처음으로
+  $('.bgm-prev').addEventListener('click', () => {
+    if (!ok()) return;
+    if (many() && player.getCurrentTime() < 3) player.previousVideo(); else { player.seekTo(0, true); player.playVideo(); }
+  });
+  // 다음: 다음 곡. 곡이 하나면 끝으로 (반복이 켜져 있으면 처음부터)
+  $('.bgm-next').addEventListener('click', () => {
+    if (!ok()) return;
+    if (many()) player.nextVideo(); else player.seekTo(player.getDuration(), true);
+  });
+  loopBtn.addEventListener('click', () => {
+    repeat = { off: 'all', all: 'one', one: 'off' }[repeat];
+    showRepeat();
+    store.set('bgmRepeat', repeat);
+    if (ok()) player.setLoop(repeat === 'all');
+  });
+  shuffleBtn.addEventListener('click', () => {
+    shuffle = !shuffle;
+    shuffleBtn.classList.toggle('on', shuffle);
+    store.set('bgmShuffle', shuffle ? '1' : '0');
+    if (ok()) { player.setShuffle(shuffle); setTimeout(sync, 300); }
+  });
+
+  // 막대 끌기 공통: 누르고 있는 동안 onMove(0~1), 놓을 때 onEnd(0~1)
+  const dragBar = (el, onMove, onEnd) => {
+    let on = false;
+    const ratio = e => { const r = el.getBoundingClientRect(); return Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); };
+    el.addEventListener('pointerdown', e => { on = true; el.setPointerCapture(e.pointerId); onMove(ratio(e)); });
+    el.addEventListener('pointermove', e => { if (on) onMove(ratio(e)); });
+    el.addEventListener('pointerup', e => { if (!on) return; on = false; onEnd(ratio(e)); });
+    el.addEventListener('pointercancel', () => { on = false; onEnd(null); });
+  };
+  dragBar(seek, r => { if (!ok()) return; seeking = true; showTime(r * player.getDuration(), player.getDuration()); },
+    r => { seeking = false; if (ok() && r !== null) player.seekTo(r * player.getDuration(), true); });
+  const setVol = r => {
+    if (r === null) return;
+    volume = Math.round(r * 100);
+    showVol();
+    store.set('bgmVol', String(volume));
+    if (player && player.setVolume) { player.setVolume(volume); if (volume) player.unMute(); }
+  };
+  dragBar(vol, setVol, setVol);
+
+  // 이퀄라이저: 유튜브 소리는 읽을 수 없어서, 막대마다 무작위로 따로 오르내리게 (왼쪽 저음 쪽이 조금 더 높게)
+  const eqBars = [...win.querySelectorAll('.bgm-eq i')];
+  const eqH = eqBars.map(b => parseFloat(b.style.getPropertyValue('--h')) || 50);
+  setInterval(() => {
+    if (!win.classList.contains('playing')) return;
+    eqBars.forEach((b, i) => {
+      const bias = 1 - i / eqBars.length * 0.35;
+      const target = Math.random() < 0.15 ? 95 * bias : (15 + Math.random() * 75) * bias;
+      eqH[i] = eqH[i] * 0.35 + target * 0.65;
+      b.style.height = eqH[i].toFixed(1) + '%';
+    });
+  }, 110);
+
+  setInterval(() => {
+    if (!ok() || seeking) return;
+    const cur = player.getCurrentTime() || 0, dur = player.getDuration() || 0;
+    showTime(cur, dur);
+    if (repeat === 'one' && many() && dur && cur > dur - 0.8 && player.getPlayerState() === YT.PlayerState.PLAYING) player.seekTo(0, true);
+  }, 300);
+
+  const ready = () => {
+    player = new YT.Player(frame, {
+      events: {
+        onReady: () => {
+          player.setVolume(volume);
+          player.setLoop(repeat === 'all');
+          if (shuffle) player.setShuffle(true);
+          sync();
+        },
+        onStateChange: e => {
+          const playing = e.data === YT.PlayerState.PLAYING;
+          win.classList.toggle('playing', playing);
+          $('.bgm-play').classList.toggle('on', playing);
+          $('.bgm-pause').classList.toggle('on', e.data === YT.PlayerState.PAUSED);
+          sync();
+          // 끝났을 때: 한 곡 반복이면 같은 곡 다시, 곡이 하나뿐인 전체 반복도 다시 (재생목록 전체 반복은 setLoop가 처리)
+          if (e.data === YT.PlayerState.ENDED && (repeat === 'one' || (repeat === 'all' && !many()))) {
+            if (many()) player.playVideoAt(idx); else { player.seekTo(0); player.playVideo(); }
+          }
+        },
+      },
+    });
+  };
+  if (window.YT && YT.Player) ready();
+  else {
+    window.onYouTubeIframeAPIReady = ready;
+    const s = document.createElement('script');
+    s.src = 'https://www.youtube.com/iframe_api';
+    document.head.append(s);
+  }
 }
 
 // BGM 창: 제목줄을 잡고 끌어서 옮긴다 (위치는 이 브라우저에 기억)
@@ -1102,7 +1465,7 @@ function startBgm() {
   // 오른쪽 아래 모서리를 끌면 크기 조절 (영상 비율 16:9는 그대로). 크기도 기억
   const savedW = Number(store.get('bgmW'));
   if (savedW) win.style.width = savedW + 'px';
-  new ResizeObserver(() => { if (!win.hidden && win.offsetWidth) store.set('bgmW', String(win.offsetWidth)); }).observe(win);
+  new ResizeObserver(() => { if (!win.hidden && win.offsetWidth && !win.classList.contains('win-collapsed')) store.set('bgmW', String(win.offsetWidth)); }).observe(win);
   // 창이 뜰 때 위치: 기억한 곳, 없으면 오른쪽 아래 (크기를 바꿀 때 왼쪽 위가 고정되도록 left/top으로 둔다)
   const saved = store.get('bgmPos').split(',').map(Number);
   new MutationObserver(() => {
@@ -1144,9 +1507,9 @@ function startBgm() {
   input.value = store.get(GATE_KEY);
   // 들어갈 때: 로딩 막대가 다 찬 뒤 표지가 서서히 사라진다
   const enter = friend => {
+    location.hash = 'notice'; // 들어가면 먼저 이용 안내 · 라이선스부터
     document.body.classList.toggle('friend', friend);
     document.querySelectorAll('.apply').forEach(applyMode);
-    friendWords(document.querySelector('.layout'));
     startBgm();
     form.style.display = 'none';
     document.getElementById('gateAlt').style.display = 'none';
@@ -1157,19 +1520,25 @@ function startBgm() {
     const pct = cover.querySelector('.cover-pct');
     const total = Math.max(1, Math.floor((bar.clientWidth - 4 + 2) / 10));
     let n = 0;
-    const timer = setInterval(() => {
-      n++;
-      bar.append(document.createElement('i'));
+    // 칸마다 걸리는 시간을 불규칙하게: 앞부분(60%까지)은 가끔 살짝 멈칫, 뒷부분은 멈칫 없이 일정하게
+    const step = () => {
+      const early = n / total < 0.6;
+      const add = Math.random() < 0.15 ? 2 : 1;
+      for (let k = 0; k < add && n < total; k++) { n++; bar.append(document.createElement('i')); }
       pct.textContent = Math.round(n / total * 100) + '%';
-      if (n < total) return;
-      clearInterval(timer);
+      if (n < total) {
+        const r = Math.random();
+        setTimeout(step, !early ? 22 + Math.random() * 12 : r < 0.12 ? 90 + Math.random() * 60 : r < 0.3 ? 45 + Math.random() * 25 : 15 + Math.random() * 20);
+        return;
+      }
       setTimeout(() => {
         cover.classList.add('leaving');
         document.body.classList.remove('covered');
         window.scrollTo(0, 0);
         setTimeout(() => { cover.hidden = true; }, 450);
       }, 250);
-    }, 2000 / total);
+    };
+    step();
   };
   form.addEventListener('submit', async e => {
     e.preventDefault();

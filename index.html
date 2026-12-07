@@ -251,7 +251,8 @@
   .bgm-eq { grid-area: eq; justify-self: center; width: 180px; display: flex; align-items: flex-end; gap: 2px; height: 24px; color: var(--shadow); }
   /* 막대를 가로줄로 끊어 칸칸이 (아래에서부터 2px 칠하고 1px 비움). 색은 상단바처럼 왼쪽→오른쪽 그라데이션 */
   .bgm-eq i { flex: 1; height: var(--h); background: repeating-linear-gradient(to top, var(--c) 0 2px, transparent 2px 3px); --c: color-mix(in srgb, var(--title-l) var(--m), var(--title-r)); }
-  .bgm-eq i { transition: height 0.1s linear; }
+  .bgm-eq i { position: relative; }
+  .bgm-eq i::after { content: ""; position: absolute; left: 0; right: 0; bottom: var(--pk, 0px); height: 2px; background: var(--c); } /* 피크 한 칸 */
   .bgm-volrow { grid-area: vol; display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden; padding: 4px 0; }
   .bgm-tag { font-size: 11px; font-family: "LimgulMono11", Consolas, monospace; background: var(--field-bg); color: var(--text); padding: 1px 4px; box-shadow: var(--border-s), var(--border-si); }
   /* 슬라이더: 사이트 입력칸 색의 홈 + 채워진 부분 + 손잡이 */
@@ -270,6 +271,8 @@
   .bgm-ctrl button:active, .bgm-ctrl button.on { box-shadow: var(--border-s), var(--border-si); background: var(--surface); }
   .bgm-seg button { width: 24px; height: 22px; padding: 0; display: flex; align-items: center; justify-content: center; }
   .bgm-seg svg { width: 11px; height: 11px; fill: currentColor; }
+  .bgm-toggle .i-pause, .bgm-win.playing .bgm-toggle .i-play { display: none; }
+  .bgm-win.playing .bgm-toggle .i-pause { display: block; }
   .bgm-modes { grid-area: loop; justify-self: end; display: flex; gap: 2px; }
   .bgm-plist { grid-area: plist; justify-self: end; }
   /* 펼친 화면: 제목은 한 줄 전체 가운데, 재생목록 버튼은 같은 줄 오른쪽 끝에 겹쳐 둔다 (양옆 여백을 같게) */
@@ -528,8 +531,14 @@
   <section class="view" id="view-usage-foldering">
   <div class="card">
     <div class="card-title"><span class="card-title-text">TATA_ccFoldering</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
-    <div class="usage">
-      <p>(사용법 준비 중)</p>
+    <div class="usage usage-intro">
+      <p>코코폴더링...~~~ 이것도 안내는 아직 작성중입니다만... 간략하게</p>
+      <ul>
+        <li>캐릭터 목록/스크린 패널/장면 목록 등에 폴더를 추가합니다. 폴더 내의 항목은 일괄 표시/비표시 가능합니다.</li>
+        <li><b>컬러 도우미</b>: 캐릭터 저널의 색상을 프리셋 중 선택할 수 있습니다.</li>
+        <li><b>저널 자동완성</b>: 초성 등 캐릭터 입력창의 저널 자동완성을 지원합니다.</li>
+        <li><b>룸 방문목록 지원</b>: 최근 3초 이상 체류한 룸 정보를 방문목록에 등록합니다. 방문목록 역시 폴더링이 가능합니다. (태그 편집 기능, 자세한 건 써보시길...)</li>
+      </ul>
     </div>
   </div>
   </section>
@@ -599,7 +608,7 @@
       <div class="bgm-volrow"><span class="bgm-tag">VOL</span><div class="bgm-bar bgm-vol" title="음량"><i></i><b></b></div></div>
       <div class="bgm-bar bgm-seekbar" title="재생 위치"><i></i><b></b></div>
       <div class="bgm-times"><span class="bgm-time">00:00</span><span class="bgm-dur">00:00</span></div>
-      <span class="bgm-seg"><button type="button" class="bgm-prev" title="처음으로"><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button><button type="button" class="bgm-play" title="재생"><svg viewBox="0 0 16 16"><path d="M5 3v10l8-5z"/></svg></button><button type="button" class="bgm-stop" title="정지"><svg viewBox="0 0 16 16"><path d="M4 4h8v8H4z"/></svg></button><button type="button" class="bgm-pause" title="멈춤"><svg viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button><button type="button" class="bgm-next" title="끝으로"><svg viewBox="0 0 16 16"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button></span>
+      <span class="bgm-seg"><button type="button" class="bgm-prev" title="처음으로 (두 번 누르면 이전 곡)"><svg viewBox="0 0 16 16"><path d="M3 3h2v10H3zM13 3v10L6 8z"/></svg></button><button type="button" class="bgm-toggle" title="재생 / 멈춤"><svg class="i-play" viewBox="0 0 16 16"><path d="M5 3v10l8-5z"/></svg><svg class="i-pause" viewBox="0 0 16 16"><path d="M4 3h3v10H4zM9 3h3v10H9z"/></svg></button><button type="button" class="bgm-next" title="끝으로 (두 번 누르면 다음 곡)"><svg viewBox="0 0 16 16"><path d="M11 3h2v10h-2zM3 3v10l7-5z"/></svg></button></span>
       <span class="bgm-modes"><button type="button" class="bgm-shuffle" title="셔플"><svg viewBox="0 0 16 16"><path d="M1 4h3.5l6 7H12V9.5l3 2.5-3 2.5V13h-2.5l-6-7H1zM1 12h2.5l1.7-2 1.2 1.4L4.5 14H1zM8.6 6.6 10.5 4H12V1.5l3 2.5-3 2.5V6h-.5l-1.7 2z"/></svg></button><button type="button" class="bgm-loop" title="반복: 끔"><svg viewBox="0 0 16 16"><path d="M13 8.5A5 5 0 1 1 11.2 4.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.5 1.5h5v5z"/><text class="one" x="7.6" y="11.6" font-size="7.5" font-weight="bold" text-anchor="middle" fill="currentColor">1</text></svg></button></span>
     </div>
     <div class="bgm-list" hidden>
@@ -1356,19 +1365,25 @@ function runBgm(win, src) {
   });
   searchEl.addEventListener('input', renderList);
 
-  $('.bgm-play').addEventListener('click', () => ok() && player.playVideo());
-  $('.bgm-pause').addEventListener('click', () => ok() && player.pauseVideo());
-  $('.bgm-stop').addEventListener('click', () => { if (ok()) { player.pauseVideo(); player.seekTo(0, true); showTime(0, player.getDuration()); } });
-  // 이전: 곡 앞부분(3초 안)이면 이전 곡, 아니면 이 곡 처음으로. 곡이 하나면 처음으로
-  $('.bgm-prev').addEventListener('click', () => {
+  // 재생 버튼 하나로 재생 ↔ 멈춤 (재생 중엔 ❚❚ 모양)
+  $('.bgm-toggle').addEventListener('click', () => {
     if (!ok()) return;
-    if (many() && player.getCurrentTime() < 3) player.previousVideo(); else { player.seekTo(0, true); player.playVideo(); }
+    if (player.getPlayerState() === YT.PlayerState.PLAYING) player.pauseVideo(); else player.playVideo();
   });
-  // 다음: 다음 곡. 곡이 하나면 끝으로 (반복이 켜져 있으면 처음부터)
-  $('.bgm-next').addEventListener('click', () => {
-    if (!ok()) return;
-    if (many()) player.nextVideo(); else player.seekTo(player.getDuration(), true);
-  });
+  // 한 번 / 두 번 누르기 구분: 재생목록이 있을 때만 잠깐 기다렸다가 판단 (곡이 하나면 바로 한 번 누르기)
+  const clickOrDouble = (btn, single, double) => {
+    let timer = null;
+    btn.addEventListener('click', () => {
+      if (!ok()) return;
+      if (!many()) { single(); return; }
+      if (timer) { clearTimeout(timer); timer = null; double(); return; }
+      timer = setTimeout(() => { timer = null; single(); }, 260);
+    });
+  };
+  // 처음으로: 이 곡 처음부터 / 두 번: 이전 곡
+  clickOrDouble($('.bgm-prev'), () => { player.seekTo(0, true); player.playVideo(); }, () => player.previousVideo());
+  // 끝으로: 이 곡 끝으로 (반복 설정에 따라 처음부터 또는 다음 곡) / 두 번: 다음 곡
+  clickOrDouble($('.bgm-next'), () => player.seekTo(player.getDuration(), true), () => player.nextVideo());
   loopBtn.addEventListener('click', () => {
     repeat = { off: 'all', all: 'one', one: 'off' }[repeat];
     showRepeat();
@@ -1402,18 +1417,45 @@ function runBgm(win, src) {
   };
   dragBar(vol, setVol, setVol);
 
-  // 이퀄라이저: 유튜브 소리는 읽을 수 없어서, 막대마다 무작위로 따로 오르내리게 (왼쪽 저음 쪽이 조금 더 높게)
+  // 이퀄라이저: 유튜브 소리는 읽을 수 없어서 그럴듯하게 흉내 낸다
+  // - 왼쪽(저음)일수록 크고, 박자(쿵)마다 저음이 튀고, 엇박에 고음(칫)이 튄다
+  // - 막대마다 천천히 변하는 값 + 이웃 막대와 비슷하게, 올라갈 땐 빠르게 내려갈 땐 천천히
+  // - 꼭대기 한 칸(피크)이 잠깐 머물다 떨어진다. 멈추면 그 모양 그대로 멈춤
   const eqBars = [...win.querySelectorAll('.bgm-eq i')];
-  const eqH = eqBars.map(() => 33); // 처음엔 3칸(8px ≈ 33%)에서 출발. 멈추면 그 높이 그대로 둔다
+  const EQ_SEG = 8; // 막대 높이 칸 수 (한 칸 = 3px)
+  const eqN = eqBars.length;
+  const lvl = eqBars.map(() => 3 / EQ_SEG);   // 지금 높이 (0~1). 처음엔 3칸
+  const walk = eqBars.map(() => Math.random());
+  const peak = eqBars.map(() => 3), hold = eqBars.map(() => 0);
+  let beat = 0, hat = 0, nextBeat = 0, beatLen = 480, half = false;
   setInterval(() => {
     if (!win.classList.contains('playing')) return;
+    const now = Date.now();
+    if (now >= nextBeat) {
+      half = !half;
+      if (half) beat = 0.8 + Math.random() * 0.35; else hat = 0.6 + Math.random() * 0.4;
+      beatLen = Math.min(560, Math.max(420, beatLen + (Math.random() - 0.5) * 30));
+      nextBeat = now + beatLen / 2;
+    }
+    walk.forEach((w, i) => { walk[i] = Math.min(1, Math.max(0, w + (Math.random() - 0.5) * 0.55 + (0.5 - w) * 0.06)); });
     eqBars.forEach((b, i) => {
-      const bias = 1 - i / eqBars.length * 0.35;
-      const target = Math.random() < 0.15 ? 95 * bias : (15 + Math.random() * 75) * bias;
-      eqH[i] = eqH[i] * 0.35 + target * 0.65;
-      b.style.height = eqH[i].toFixed(1) + '%';
+      const f = i / (eqN - 1);
+      const near = (walk[Math.max(0, i - 1)] + walk[i] * 4 + walk[Math.min(eqN - 1, i + 1)]) / 6;
+      let t = (0.55 - 0.15 * f) * (0.25 + 1.3 * near)
+        + beat * 0.45 * (1 - f) ** 1.5
+        + hat * 0.4 * Math.max(0, f - 0.4) * 1.7
+        + (Math.random() - 0.5) * 0.18
+        + (Math.random() < 0.05 ? 0.3 : 0);
+      t = Math.min(1, Math.max(0.1, t));
+      lvl[i] = t > lvl[i] ? lvl[i] + (t - lvl[i]) * 0.75 : Math.max(t, lvl[i] - 0.07);
+      const seg = Math.max(1, Math.round(lvl[i] * EQ_SEG));
+      b.style.height = (seg * 3 - 1) + 'px';
+      if (seg >= peak[i]) { peak[i] = seg; hold[i] = 6; } else if (hold[i] > 0) hold[i]--; else peak[i] = Math.max(seg, peak[i] - 1);
+      b.style.setProperty('--pk', ((peak[i] - 1) * 3) + 'px');
     });
-  }, 110);
+    beat *= 0.72;
+    hat *= 0.55;
+  }, 70);
 
   setInterval(() => {
     if (!ok() || seeking) return;
@@ -1434,8 +1476,6 @@ function runBgm(win, src) {
         onStateChange: e => {
           const playing = e.data === YT.PlayerState.PLAYING;
           win.classList.toggle('playing', playing);
-          $('.bgm-play').classList.toggle('on', playing);
-          $('.bgm-pause').classList.toggle('on', e.data === YT.PlayerState.PAUSED);
           sync();
           // 끝났을 때: 한 곡 반복이면 같은 곡 다시, 곡이 하나뿐인 전체 반복도 다시 (재생목록 전체 반복은 setLoop가 처리)
           if (e.data === YT.PlayerState.ENDED && (repeat === 'one' || (repeat === 'all' && !many()))) {

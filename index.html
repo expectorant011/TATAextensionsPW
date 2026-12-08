@@ -37,7 +37,11 @@
   ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); box-shadow: var(--border-r), var(--border-ri); }
   .layout { max-width: 700px; margin: 0 auto; padding: 20px 16px 64px; display: flex; align-items: flex-start; gap: 16px; }
   .wrap { flex: 1; min-width: 0; }
-  .side.card { position: sticky; top: 56px; width: 200px; flex-shrink: 0; margin-bottom: 0; padding: 0 6px 6px; }
+  /* 왼쪽 칸: 메뉴 블록 + 배너 블록 (같이 따라 내려옴) */
+  .side-col { position: sticky; top: 56px; width: 200px; flex-shrink: 0; display: flex; flex-direction: column; gap: 8px; }
+  .side.card { margin-bottom: 0; padding: 0 6px 6px; }
+  .card.banner-card { margin-bottom: 0; padding: 0 6px 6px; } /* 메뉴 블록과 같은 여백 */
+  .banner-card .card-title { margin: 0 -6px 6px; }
   .side .card-title { margin: 0 -6px 6px; }
   .side-panel { background: #fff; box-shadow: var(--border-s), var(--border-si); padding: 6px 8px; margin-bottom: 6px; font-size: 12px; font-family: "Limgul12", "굴림", "Gulim", sans-serif; line-height: 1.5; }
   .side-panel:last-child { margin-bottom: 0; }
@@ -53,6 +57,37 @@
   .nav-item.active { color: var(--frame); font-weight: 700; }
   .side-links .nav-item { display: block; width: fit-content; }
   .side-sep { border-top: 1px dotted var(--dot); margin: 6px 0; }
+  .side-banners { display: flex; flex-direction: column; gap: 4px; }
+  /* 배너가 많으면 흐르게: 컴퓨터는 6개부터 위로, 모바일은 4개부터 왼쪽으로
+     (JS가 .marquee-y / .marquee-x 를 붙이고 배너를 한 벌 더 복사해 이어 붙임) */
+  .side-banners.marquee-x, .side-banners.marquee-y { display: block; overflow: hidden; }
+  .side-banners .bn-track { display: flex; gap: 4px; animation: var(--anim) var(--dur, 15s) linear infinite; }
+  .side-banners.marquee-y { height: var(--bh); }
+  .side-banners.marquee-y .bn-track { flex-direction: column; --anim: bn-scroll-y; }
+  .side-banners.marquee-x .bn-track { width: max-content; --anim: bn-scroll-x; }
+  .side-banners.marquee-x .bn-track > * { flex: 0 0 var(--bw, 100px); }
+  .side-banners:hover .bn-track, .side-banners:active .bn-track { animation-play-state: paused; }
+  @keyframes bn-scroll-y { to { transform: translateY(calc(-50% - 2px)); } }
+  @keyframes bn-scroll-x { to { transform: translateX(calc(-50% - 2px)); } }
+  /* 배너: 평소엔 사진만, 마우스를 올리면 왼쪽에서 색이 번지고(하프톤 켜면 점무늬) 글씨가 나온다 (배너 만들기 도구에서 복사) */
+  .banner { position: relative; display: block; padding: 2px; background: var(--surface); box-shadow: var(--border-r), var(--border-ri); }
+  .banner img { display: block; width: 100%; aspect-ratio: 4 / 1; object-fit: cover; }
+  .banner .bn-over { position: absolute; inset: 2px; display: flex; flex-direction: column; justify-content: center; padding-left: 8px; gap: 1px; pointer-events: none;
+    opacity: 0; transition: opacity 0.18s; isolation: isolate; }
+  /* 번짐 뒤판 (글씨는 안 가리게). 기본은 부드러운 그라데이션 */
+  .banner .bn-over::before { content: ""; position: absolute; inset: 0; z-index: -1;
+    background: linear-gradient(90deg, var(--fade) 0%, var(--fade) calc(var(--fw) * 0.3), transparent var(--fw)); }
+  /* 하프톤 켬(.ht): 왼쪽은 꽉 → 작은 구멍이 커지다 → 점이 작아지다 번짐 길이(--fw)에서 사라짐 */
+  .banner.ht .bn-over::before { background: var(--fade);
+    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='10' viewBox='0 0 360 10'%3E%3Cpath fill-rule='evenodd' d='M0 0h10v10h-10zM10 0h10v10h-10zM20 0h10v10h-10zM30 0h10v10h-10zM40 0h10v10h-10zM44.57 5.0a0.43 0.43 0 1 0 0.85 0a0.43 0.43 0 1 0 -0.85 0zM50 0h10v10h-10zM53.91 5.0a1.09 1.09 0 1 0 2.18 0a1.09 1.09 0 1 0 -2.18 0zM60 0h10v10h-10zM63.52 5.0a1.48 1.48 0 1 0 2.96 0a1.48 1.48 0 1 0 -2.96 0zM70 0h10v10h-10zM73.21 5.0a1.79 1.79 0 1 0 3.57 0a1.79 1.79 0 1 0 -3.57 0zM80 0h10v10h-10zM82.95 5.0a2.05 2.05 0 1 0 4.10 0a2.05 2.05 0 1 0 -4.10 0zM90 0h10v10h-10zM92.72 5.0a2.28 2.28 0 1 0 4.56 0a2.28 2.28 0 1 0 -4.56 0zM100 0h10v10h-10zM102.51 5.0a2.49 2.49 0 1 0 4.98 0a2.49 2.49 0 1 0 -4.98 0zM110 0h10v10h-10zM112.31 5.0a2.69 2.69 0 1 0 5.37 0a2.69 2.69 0 1 0 -5.37 0zM120 0h10v10h-10zM122.13 5.0a2.87 2.87 0 1 0 5.73 0a2.87 2.87 0 1 0 -5.73 0zM130 0h10v10h-10zM131.96 5.0a3.04 3.04 0 1 0 6.07 0a3.04 3.04 0 1 0 -6.07 0zM140 0h10v10h-10zM141.80 5.0a3.20 3.20 0 1 0 6.40 0a3.20 3.20 0 1 0 -6.40 0zM150 0h10v10h-10zM151.65 5.0a3.35 3.35 0 1 0 6.70 0a3.35 3.35 0 1 0 -6.70 0zM160 0h10v10h-10zM161.50 5.0a3.50 3.50 0 1 0 7.00 0a3.50 3.50 0 1 0 -7.00 0zM170 0h10v10h-10zM171.36 5.0a3.64 3.64 0 1 0 7.28 0a3.64 3.64 0 1 0 -7.28 0zM180 0h10v10h-10zM181.23 5.0a3.77 3.77 0 1 0 7.55 0a3.77 3.77 0 1 0 -7.55 0zM190 0h10v10h-10zM191.09 5.0a3.91 3.91 0 1 0 7.81 0a3.91 3.91 0 1 0 -7.81 0zM201.05 5.0a3.95 3.95 0 1 0 7.89 0a3.95 3.95 0 1 0 -7.89 0zM211.18 5.0a3.82 3.82 0 1 0 7.63 0a3.82 3.82 0 1 0 -7.63 0zM221.32 5.0a3.68 3.68 0 1 0 7.37 0a3.68 3.68 0 1 0 -7.37 0zM231.46 5.0a3.54 3.54 0 1 0 7.09 0a3.54 3.54 0 1 0 -7.09 0zM241.60 5.0a3.40 3.40 0 1 0 6.80 0a3.40 3.40 0 1 0 -6.80 0zM251.75 5.0a3.25 3.25 0 1 0 6.50 0a3.25 3.25 0 1 0 -6.50 0zM261.91 5.0a3.09 3.09 0 1 0 6.18 0a3.09 3.09 0 1 0 -6.18 0zM272.08 5.0a2.92 2.92 0 1 0 5.84 0a2.92 2.92 0 1 0 -5.84 0zM282.25 5.0a2.75 2.75 0 1 0 5.49 0a2.75 2.75 0 1 0 -5.49 0zM292.44 5.0a2.56 2.56 0 1 0 5.11 0a2.56 2.56 0 1 0 -5.11 0zM302.65 5.0a2.35 2.35 0 1 0 4.70 0a2.35 2.35 0 1 0 -4.70 0zM312.87 5.0a2.13 2.13 0 1 0 4.25 0a2.13 2.13 0 1 0 -4.25 0zM323.12 5.0a1.88 1.88 0 1 0 3.75 0a1.88 1.88 0 1 0 -3.75 0zM333.42 5.0a1.58 1.58 0 1 0 3.17 0a1.58 1.58 0 1 0 -3.17 0zM343.77 5.0a1.23 1.23 0 1 0 2.46 0a1.23 1.23 0 1 0 -2.46 0zM354.29 5.0a0.71 0.71 0 1 0 1.42 0a0.71 0.71 0 1 0 -1.42 0z'/%3E%3C/svg%3E") left top / var(--fw) auto repeat-y; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='360' height='10' viewBox='0 0 360 10'%3E%3Cpath fill-rule='evenodd' d='M0 0h10v10h-10zM10 0h10v10h-10zM20 0h10v10h-10zM30 0h10v10h-10zM40 0h10v10h-10zM44.57 5.0a0.43 0.43 0 1 0 0.85 0a0.43 0.43 0 1 0 -0.85 0zM50 0h10v10h-10zM53.91 5.0a1.09 1.09 0 1 0 2.18 0a1.09 1.09 0 1 0 -2.18 0zM60 0h10v10h-10zM63.52 5.0a1.48 1.48 0 1 0 2.96 0a1.48 1.48 0 1 0 -2.96 0zM70 0h10v10h-10zM73.21 5.0a1.79 1.79 0 1 0 3.57 0a1.79 1.79 0 1 0 -3.57 0zM80 0h10v10h-10zM82.95 5.0a2.05 2.05 0 1 0 4.10 0a2.05 2.05 0 1 0 -4.10 0zM90 0h10v10h-10zM92.72 5.0a2.28 2.28 0 1 0 4.56 0a2.28 2.28 0 1 0 -4.56 0zM100 0h10v10h-10zM102.51 5.0a2.49 2.49 0 1 0 4.98 0a2.49 2.49 0 1 0 -4.98 0zM110 0h10v10h-10zM112.31 5.0a2.69 2.69 0 1 0 5.37 0a2.69 2.69 0 1 0 -5.37 0zM120 0h10v10h-10zM122.13 5.0a2.87 2.87 0 1 0 5.73 0a2.87 2.87 0 1 0 -5.73 0zM130 0h10v10h-10zM131.96 5.0a3.04 3.04 0 1 0 6.07 0a3.04 3.04 0 1 0 -6.07 0zM140 0h10v10h-10zM141.80 5.0a3.20 3.20 0 1 0 6.40 0a3.20 3.20 0 1 0 -6.40 0zM150 0h10v10h-10zM151.65 5.0a3.35 3.35 0 1 0 6.70 0a3.35 3.35 0 1 0 -6.70 0zM160 0h10v10h-10zM161.50 5.0a3.50 3.50 0 1 0 7.00 0a3.50 3.50 0 1 0 -7.00 0zM170 0h10v10h-10zM171.36 5.0a3.64 3.64 0 1 0 7.28 0a3.64 3.64 0 1 0 -7.28 0zM180 0h10v10h-10zM181.23 5.0a3.77 3.77 0 1 0 7.55 0a3.77 3.77 0 1 0 -7.55 0zM190 0h10v10h-10zM191.09 5.0a3.91 3.91 0 1 0 7.81 0a3.91 3.91 0 1 0 -7.81 0zM201.05 5.0a3.95 3.95 0 1 0 7.89 0a3.95 3.95 0 1 0 -7.89 0zM211.18 5.0a3.82 3.82 0 1 0 7.63 0a3.82 3.82 0 1 0 -7.63 0zM221.32 5.0a3.68 3.68 0 1 0 7.37 0a3.68 3.68 0 1 0 -7.37 0zM231.46 5.0a3.54 3.54 0 1 0 7.09 0a3.54 3.54 0 1 0 -7.09 0zM241.60 5.0a3.40 3.40 0 1 0 6.80 0a3.40 3.40 0 1 0 -6.80 0zM251.75 5.0a3.25 3.25 0 1 0 6.50 0a3.25 3.25 0 1 0 -6.50 0zM261.91 5.0a3.09 3.09 0 1 0 6.18 0a3.09 3.09 0 1 0 -6.18 0zM272.08 5.0a2.92 2.92 0 1 0 5.84 0a2.92 2.92 0 1 0 -5.84 0zM282.25 5.0a2.75 2.75 0 1 0 5.49 0a2.75 2.75 0 1 0 -5.49 0zM292.44 5.0a2.56 2.56 0 1 0 5.11 0a2.56 2.56 0 1 0 -5.11 0zM302.65 5.0a2.35 2.35 0 1 0 4.70 0a2.35 2.35 0 1 0 -4.70 0zM312.87 5.0a2.13 2.13 0 1 0 4.25 0a2.13 2.13 0 1 0 -4.25 0zM323.12 5.0a1.88 1.88 0 1 0 3.75 0a1.88 1.88 0 1 0 -3.75 0zM333.42 5.0a1.58 1.58 0 1 0 3.17 0a1.58 1.58 0 1 0 -3.17 0zM343.77 5.0a1.23 1.23 0 1 0 2.46 0a1.23 1.23 0 1 0 -2.46 0zM354.29 5.0a0.71 0.71 0 1 0 1.42 0a0.71 0.71 0 1 0 -1.42 0z'/%3E%3C/svg%3E") left top / var(--fw) auto repeat-y; }
+  .banner:hover .bn-over, .banner.show .bn-over { opacity: 1; }
+  .banner .bn-over b, .banner .bn-over small { transform: translateX(-6px); transition: transform 0.18s; white-space: nowrap; }
+  .banner:hover .bn-over b, .banner:hover .bn-over small, .banner.show .bn-over b, .banner.show .bn-over small { transform: none; }
+  .banner .bn-over b { font-size: 15px; line-height: 1.1; letter-spacing: 1px; color: var(--c1);
+    text-shadow: -1px 0 var(--s1), 1px 0 var(--s1), 0 -1px var(--s1), 0 1px var(--s1); }
+  .banner .bn-over small { font-size: 10px; line-height: 1.2; color: var(--c2);
+    text-shadow: -1px 0 var(--s2), 1px 0 var(--s2), 0 -1px var(--s2), 0 1px var(--s2); }
+  .banner:active { box-shadow: var(--border-s), var(--border-si); }
   .side-btn {
     display: block; text-align: center; padding: 4px 6px; margin-bottom: 4px; color: var(--text); text-decoration: none; font-weight: 700;
     background: var(--surface); box-shadow: var(--border-r), var(--border-ri);
@@ -128,6 +163,14 @@
   @media (max-width: 680px) {
     .layout { flex-direction: column; align-items: stretch; }
     .side.card { position: static; width: auto; }
+    /* 모바일: 메뉴 → 본문 → 배너 순서로 쌓고, 배너는 한 줄에 나란히 */
+    .side-col { display: contents; }
+    .side.card { order: 0; }
+    .wrap { order: 1; }
+    .banner-card { order: 2; }
+    .side-banners { flex-direction: row; }
+    .side-banners > * { flex: 1 1 0; min-width: 0; }
+    .side-banners .banner small { display: none; }
   }
   .titlebar {
     position: sticky; top: 0; z-index: 10;
@@ -417,6 +460,7 @@
 </div>
 <div class="titlebar"><div class="titlebar-inner"><h1>EXP-TENSIONS PAGE</h1></div></div>
 <div class="layout">
+  <div class="side-col">
   <aside class="side card">
     <div class="card-title"><span class="card-title-text">MENU</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
     <nav>
@@ -456,6 +500,16 @@
       </div>
     </nav>
   </aside>
+  <!-- 배너 블록: 컴퓨터에선 메뉴 아래, 모바일에선 맨 밑 -->
+  <div class="card banner-card">
+    <div class="card-title"><span class="card-title-text">BANNER</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+        <div class="side-banners">
+          <a class="banner ht" href="https://lnk.to/10CM" target="_blank" rel="noopener" style="--fade:#ffffff;--fw:60%;--c1:#212121;--s1:#ffffff;--c2:#212121;--s2:#ffffff"><img src="banner-10cm.png" alt="10CM" /><span class="bn-over"><b>10CM</b><small>십센치</small></span></a>
+          <a class="banner ht" href="https://www.ah-soft.com/moca/index.html" target="_blank" rel="noopener" style="--fade:#88a7c1;--fw:60%;--c1:#ffffff;--s1:#88a7c1;--c2:#ffffff;--s2:#88a7c1"><img src="banner-moca.png" alt="宮舞モカ" /><span class="bn-over"><b>宮舞モカ</b><small>미야마이 모카</small></span></a>
+          <a class="banner ht" href="https://tsumugi-official.studio.site/top" target="_blank" rel="noopener" style="--fade:#ffcd31;--fw:60%;--c1:#ffffff;--s1:#e1bd70;--c2:#ffffff;--s2:#e1bd70"><img src="banner-tsumugi.png" alt="春日部つむぎ" /><span class="bn-over"><b>春日部つむぎ</b><small>카스카베 츠무기</small></span></a>
+        </div>
+  </div>
+  </div>
 
   <main class="wrap">
   <section class="view" id="view-lookup">
@@ -1551,18 +1605,51 @@ function runBgm(win, src) {
   };
   bar.addEventListener('pointerup', stop);
   bar.addEventListener('pointercancel', stop);
-  // ✕를 누르면 창을 숨기고, 창 오른쪽 아래 자리에 아이콘을 띄운다. 아이콘을 누르면 창이 다시 뜬다
+  // ✕를 누르면 창을 숨기고, ✕ 버튼 자리(아이콘 오른쪽 위 = ✕ 오른쪽 위)에 아이콘을 띄운다. 아이콘을 누르면 창이 다시 뜬다
   const icon = document.getElementById('bgmIcon');
-  win.querySelector('.win-x').addEventListener('click', () => {
-    const r = win.getBoundingClientRect();
+  win.querySelector('.win-x').addEventListener('click', e => {
+    const r = e.currentTarget.getBoundingClientRect();
     icon.style.left = Math.min(Math.max(0, r.right - 48), window.innerWidth - 48) + 'px';
-    icon.style.top = Math.min(Math.max(0, r.bottom - 48), window.innerHeight - 48) + 'px';
+    icon.style.top = Math.min(Math.max(0, r.top), window.innerHeight - 48) + 'px';
     win.classList.add('closed');
     icon.hidden = false;
   });
   icon.addEventListener('click', () => { win.classList.remove('closed'); icon.hidden = true; });
   // 창 크기가 바뀌어 화면 밖으로 나가면 안쪽으로 당긴다
   window.addEventListener('resize', () => { if (win.style.left) place(parseInt(win.style.left), parseInt(win.style.top)); });
+})();
+
+// 배너가 많으면 흐르게: 컴퓨터는 5개까지 고정, 6개부터 위로 / 모바일은 한 줄에 3개, 4개부터 왼쪽으로 (NOW PLAYING 제목처럼)
+(() => {
+  const box = document.querySelector('.side-banners');
+  if (!box) return;
+  const mq = matchMedia('(max-width: 680px)');
+  const items = [...box.children];
+  const SHOW = { x: 3, y: 5 }; // 흐르지 않고 보이는 개수
+  let mode = '';
+  // 모바일: 한 칸 너비 = (블록 너비 - 간격 2개) / 3, 컴퓨터: 블록 높이 = 배너 5개 + 간격 4개
+  const size = () => {
+    if (mode === 'x') box.style.setProperty('--bw', (box.clientWidth - 8) / 3 + 'px');
+    if (mode === 'y') box.style.setProperty('--bh', items.slice(0, SHOW.y).reduce((h, a) => h + a.offsetHeight, 0) + 4 * (SHOW.y - 1) + 'px');
+  };
+  const apply = () => {
+    mode = mq.matches ? 'x' : 'y';
+    box.classList.remove('marquee-x', 'marquee-y');
+    box.replaceChildren(...items);
+    if (items.length <= SHOW[mode]) { mode = ''; return; }
+    const copies = items.map(a => { const c = a.cloneNode(true); c.setAttribute('aria-hidden', 'true'); c.tabIndex = -1; return c; });
+    const track = document.createElement('div');
+    track.className = 'bn-track';
+    track.append(...items, ...copies);
+    box.replaceChildren(track);
+    box.classList.add('marquee-' + mode);
+    box.style.setProperty('--dur', items.length * 3 + 's'); // 배너 하나당 3초
+    size();
+  };
+  apply();
+  mq.addEventListener('change', apply);
+  addEventListener('resize', size);
+  box.querySelectorAll('img').forEach(im => im.addEventListener('load', size)); // 배너 이미지가 늦게 뜨면 높이 다시 재기
 })();
 
 // 마우스 반짝이: 커서를 움직이면 픽셀 조각과 반짝이 글자(✩ ⋆ ˚ ₊ ⊹ ｡)가 톡 튀었다가 떨어지며 사라진다

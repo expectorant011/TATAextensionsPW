@@ -444,7 +444,7 @@
   </svg>
   <div class="card cover-card">
     <div class="card-title"><span class="card-title-text">NEEDY-EXPtensions</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
-    <div class="cover-img"><img src="cover.png" alt="" /></div>
+    <div class="cover-img"><img src="cover.png?v=2" alt="" /></div>
     <form id="gateForm">
       <input type="password" placeholder="암호" autocomplete="off" autofocus />
       <button type="submit" class="primary">입장</button>
@@ -513,27 +513,26 @@
 
   <main class="wrap">
   <section class="view" id="view-lookup">
-  <p class="desc">악용 방지를 위해 조회 시각, 입력한 아이디, 조회 결과가 기록됩니다.<br />기록은 관리자만 볼 수 있으며 외부에 공개되지 않습니다.</p>
+  <p class="desc">악용 방지를 위해 조회·다운로드 시각, 입력한 아이디, 받은 프로그램과 버전, 결과가 기록됩니다.<br />기록은 관리자만 볼 수 있으며 외부에 공개되지 않습니다.</p>
 
   <div class="card">
-    <div class="card-title"><span class="card-title-text">비밀번호 조회</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
-    <p class="hint">본인의 X(구 Twitter) 아이디를 입력하세요. (@ 포함 여부, 대소문자 무관)<span class="pink-only"><br /><br />화이트리스트 자격은 관리자와 X 맞팔로우 상태인 계정, 관리자가 참여한 TRPG 세션 참여 이력이 있는 이용자의 계정에 한해 부여됩니다.</span></p>
-    <form id="pwForm">
+    <div class="card-title"><span class="card-title-text">프로그램 다운로드</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <p class="hint">화이트리스트 대상자 본인의 X(구 Twitter) 아이디를 입력해 정식 버전 파일을 바로 받을 수 있습니다. (@ 포함 여부, 대소문자 무관)<span class="pink-only"><br /><br />화이트리스트 자격은 관리자와 X 맞팔로우 상태인 계정, 관리자가 참여한 TRPG 세션 참여 이력이 있는 이용자의 계정에 한해 부여됩니다.</span></p>
+    <form id="downloadForm">
       <input type="text" placeholder="아이디" autocomplete="off" spellcheck="false" />
       <button type="submit" class="primary">조회</button>
     </form>
     <div class="result"></div>
   </div>
 
-  <div class="card">
-    <div class="card-title"><span class="card-title-text">프로그램 다운로드</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
-    <p class="hint">비밀번호를 입력해 정식 버전 파일을 바로 받을 수 있습니다.</p>
-    <form id="downloadForm">
-      <input type="password" placeholder="비밀번호" autocomplete="off" />
+  <div class="card pink-only">
+    <div class="card-title"><span class="card-title-text">티스토리 비밀번호 조회</span><span class="win-btns"><button type="button" class="win-btn win-min" title="최소화">━</button><button type="button" class="win-btn win-max" title="최대화"></button><button type="button" class="win-btn win-close" title="닫기">✕</button></span></div>
+    <p class="hint">본인의 X(구 Twitter) 아이디를 입력하세요. (@ 포함 여부, 대소문자 무관)<span class="pink-only"><br /><br />화이트리스트 자격은 관리자와 X 맞팔로우 상태인 계정, 관리자가 참여한 TRPG 세션 참여 이력이 있는 이용자의 계정에 한해 부여됩니다.</span></p>
+    <form id="pwForm">
+      <input type="text" placeholder="아이디" autocomplete="off" spellcheck="false" />
       <button type="submit" class="primary">조회</button>
     </form>
-    <div class="apply-status"></div>
-    <div class="prog-list" id="progList" hidden></div>
+    <div class="result"></div>
   </div>
   </section>
 
@@ -917,7 +916,8 @@ async function downloadFrom(params, btn, status, label) {
     const data = await api(params);
     if (!data.ok) throw new Error({
       nofile: '아직 파일이 준비되지 않았습니다.',
-      badpw: '비밀번호가 맞지 않습니다.',
+      notfound: '화이트리스트에 없는 아이디입니다.',
+      busy: '오늘은 조회가 제한되었습니다. 내일 다시 시도해 주세요.',
     }[data.error] || '파일을 받지 못했습니다. (' + data.error + ')');
     if (typeof data.data !== 'string') throw new Error('서버가 파일을 보내지 않았습니다. (Apps Script 배포 버전 확인 필요)');
     const url = URL.createObjectURL(base64ToBlob(data.data, data.mime));
@@ -1005,7 +1005,7 @@ function showBetaTester(id) {
 }
 
 // 아이디 입력 폼 하나를 서버 조회에 연결한다
-function wireLookup(formId, { action, notfoundText, applyAction, onSuccess, remember }) {
+function wireLookup(formId, { action, notfoundText, applyAction, onSuccess, remember, sendCode }) {
   const form = document.getElementById(formId);
   const input = form.querySelector('input');
   if (remember) input.value = store.get(remember);
@@ -1022,8 +1022,8 @@ function wireLookup(formId, { action, notfoundText, applyAction, onSuccess, reme
     btn.textContent = '조회 중...';
     try {
       const params = action ? { action, id } : { id };
-      // 비밀번호 조회: 분홍 사이트는 표지 암호를 같이 보내 1차 명단에서, 파랑은 2차 명단에서 찾는다
-      if (!action && !isFriend()) params.code = store.get(GATE_KEY);
+      // 분홍 사이트는 표지 암호를 같이 보내 1차 명단에서, 파랑은 2차 명단에서 찾는다
+      if (sendCode && !isFriend()) params.code = store.get(GATE_KEY);
       const data = await api(params);
       if (data.ok) {
         if (remember) store.set(remember, id);
@@ -1052,6 +1052,7 @@ wireLookup('pwForm', {
   applyAction: 'apply',
   onSuccess: data => showPassword(data.password),
   remember: 'lookupId',
+  sendCode: true,
 });
 wireLookup('betaForm', {
   action: 'beta',
@@ -1077,55 +1078,39 @@ const PROGRAMS = [
     icon: "data:image/png;base64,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" },
 ];
 
-// 정식 버전 다운로드
-(() => {
-  const form = document.getElementById('downloadForm');
-  const input = form.querySelector('input');
-  const btn = form.querySelector('button');
-  const status = form.closest('.card').querySelector('.apply-status');
-  const list = document.getElementById('progList');
-  input.value = store.get('downloadPw');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const pw = input.value.trim();
-    if (!pw) return;
-    btn.disabled = true;
-    btn.textContent = '조회 중...';
-    status.textContent = '';
-    status.classList.remove('error');
-    list.hidden = true;
-    try {
-      const data = await api({ action: 'official_check', pw });
-      if (data.ok) store.set('downloadPw', pw);
-      else if (data.error === 'badpw') store.set('downloadPw', '');
-      if (!data.ok) throw new Error(data.error === 'badpw' ? '비밀번호가 맞지 않습니다.' : '조회에 실패했습니다. (' + data.error + ')');
-      list.innerHTML = '';
-      PROGRAMS.forEach(p => {
-        const row = document.createElement('div');
-        row.className = 'prog';
-        row.innerHTML = `
-          <img class="prog-icon" alt="" />
-          <div class="prog-info"><div class="prog-name"></div><div class="prog-desc"></div><div class="prog-status"></div></div>
-          <button type="button" class="primary prog-dl">다운로드</button>`;
-        row.querySelector('.prog-icon').src = p.icon;
-        row.querySelector('.prog-name').textContent = p.name;
-        row.querySelector('.prog-desc').textContent = p.desc;
-        const dl = row.querySelector('.prog-dl');
-        dl.addEventListener('click', async () => {
-          await downloadFrom({ action: 'file', pw, prog: p.key }, dl, row.querySelector('.prog-status'), '다운로드');
-          dl.disabled = false;
-        });
-        list.append(row);
-      });
-      list.hidden = false;
-    } catch (err) {
-      status.textContent = err instanceof TypeError ? '서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.' : err.message;
-      status.classList.add('error');
-    }
-    btn.disabled = false;
-    btn.textContent = '조회';
+// 정식 버전 다운로드: 아이디가 명단에 있으면 프로그램 목록을 보여준다 (받을 때 서버가 명단을 다시 확인하고 기록)
+function showPrograms(id) {
+  const list = document.createElement('div');
+  list.className = 'prog-list';
+  PROGRAMS.forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'prog';
+    row.innerHTML = `
+      <img class="prog-icon" alt="" />
+      <div class="prog-info"><div class="prog-name"></div><div class="prog-desc"></div><div class="prog-status"></div></div>
+      <button type="button" class="primary prog-dl">다운로드</button>`;
+    row.querySelector('.prog-icon').src = p.icon;
+    row.querySelector('.prog-name').textContent = p.name;
+    row.querySelector('.prog-desc').textContent = p.desc;
+    const dl = row.querySelector('.prog-dl');
+    dl.addEventListener('click', async () => {
+      const params = { action: 'file', id, prog: p.key };
+      if (!isFriend()) params.code = store.get(GATE_KEY);
+      await downloadFrom(params, dl, row.querySelector('.prog-status'), '다운로드');
+      dl.disabled = false;
+    });
+    list.append(row);
   });
-})();
+  return list;
+}
+wireLookup('downloadForm', {
+  action: 'official_check',
+  notfoundText: '등록되지 않은 아이디입니다.',
+  applyAction: 'apply',
+  onSuccess: (data, id) => showPrograms(id),
+  remember: 'lookupId',
+  sendCode: true,
+});
 
 // 화이트리스트 신청 (메뉴에서 바로 신청)
 (() => {
